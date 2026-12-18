@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
 /* ==========================================================================
    Structural Layout Container
    ========================================================================== */
@@ -16,14 +18,13 @@
    SIDEBAR DO DIÁRIO (NAVEGAÇÃO DE CAMPANHAS E PÁGINAS)
    ========================================================================== */
 .sidebarDiario {
-  width: 320px; /* Levemente mais largo para comportar os nomes das campanhas */
+  width: 320px;
   background: #090909;
   border-right: 1px solid rgba(179, 146, 78, 0.15);
   display: flex;
   flex-direction: column;
 }
 
-/* Área de Campanhas (Topo da Sidebar) */
 .abasCampanhas {
   display: flex;
   flex-direction: column;
@@ -90,29 +91,6 @@
   opacity: 1;
 }
 
-.btnNovaCampanha {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px dashed rgba(179, 146, 78, 0.3);
-  color: var(--dourado);
-  padding: 0.5rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-  margin-top: 0.5rem;
-}
-
-.btnNovaCampanha:hover {
-  background: rgba(179, 146, 78, 0.1);
-  border-color: var(--dourado);
-}
-
-/* Área da Lista de Páginas (Embaixo) */
 .listaPaginas {
   display: flex;
   flex-direction: column;
@@ -229,6 +207,7 @@
   flex-direction: column;
   background: rgba(10, 10, 10, 0.4);
   position: relative;
+  overflow: hidden;
 }
 
 .semPagina {
@@ -255,10 +234,10 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: hidden;
   animation: entrarTela 0.25s ease-out;
 }
 
-/* Cabeçalho da Folha Ativa */
 .headerFolha {
   display: flex;
   justify-content: space-between;
@@ -279,13 +258,17 @@
   letter-spacing: 0.5px;
 }
 
-.btnEditar, .btnSalvar {
+.acoesFolha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btnEditar,
+.btnSalvar {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  border: 1px solid #222;
-  color: #aaa;
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   font-weight: bold;
@@ -294,97 +277,141 @@
   transition: all 0.2s;
 }
 
+.btnEditar {
+  background: var(--preto);
+  border: 1px solid var(--cinza);
+  color: var(--branco);
+}
+
 .btnEditar:hover {
   border-color: var(--dourado);
   color: var(--dourado);
 }
 
 .btnSalvar {
-  background: rgba(40, 167, 69, 0.1);
-  border-color: rgba(40, 167, 69, 0.4);
-  color: #28a745;
+  background: var(--dourado);
+  border: none;
+  color: var(--preto2);
 }
 
-.btnSalvar:hover {
-  background: #28a745;
-  color: #000;
-}
-
-/* Corpo e Tipografia da Folha */
 .corpoFolha {
+  position: relative;
   flex: 1;
-  padding: 3rem;
+  padding: 2rem 3rem;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(179, 146, 78, 0.3) transparent;
 }
 
-.visualizacaoAnimada {
-  max-width: 800px;
-  margin: 0 auto;
-  animation: fadeInfo 0.3s ease-out;
-}
-
-.tituloFolha {
-  font-family: 'Cinzel', serif, sans-serif;
-  color: var(--dourado);
-  font-size: 2.2rem;
-  margin: 0 0 1rem 0;
-  letter-spacing: 1px;
-}
-
-.divisorEstilizado {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(to right, rgba(179, 146, 78, 0.3), transparent);
-  margin-bottom: 2rem;
-}
-
 .textoFolha {
-  color: #cccccc;
+  color: var(--branco);
   font-size: 1.05rem;
-  line-height: 1.8;
-  white-space: pre-wrap;
+  line-height: 1.7;
 }
 
-/* Formulário de Edição */
 .formularioEdicao {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  max-width: 800px;
-  margin: 0 auto;
 }
 
-.inputTitulo {
+.menuFlutuante {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--preto);
+  border: 1px solid var(--dourado);
+  border-radius: 6px;
+  padding: 4px 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.menuFlutuante button {
   background: transparent;
-  border: none;
-  font-family: 'Cinzel', serif, sans-serif;
+  border: 1px solid transparent;
+  color: var(--branco);
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menuFlutuante button:hover {
+  border-color: var(--dourado);
   color: var(--dourado);
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
-  outline: none;
-  width: 100%;
+  background: var(--preto2);
 }
 
-.inputTitulo::placeholder {
-  color: rgba(179, 146, 78, 0.3);
-}
-
-.textareaConteudo {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: #cccccc;
-  font-family: 'Inter', system-ui, sans-serif;
+.editorFormatado {
+  background: var(--preto2);
+  border: 1px solid var(--preto);
+  color: var(--branco);
+  padding: 1rem 1rem 1rem 1.25rem;
   font-size: 1.05rem;
-  line-height: 1.8;
-  resize: none;
-  outline: none;
+  line-height: 1.65;
+  flex: 1;
+  overflow-y: auto;
+  border-radius: 4px;
 }
 
-.textareaConteudo::placeholder {
-  color: #444;
+.editorFormatado:focus {
+  outline: none;
+  border-color: var(--dourado);
+}
+
+.editorFormatado h1,
+.textoFolha h1,
+.editorFormatado h2,
+.textoFolha h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-variant: normal;
+  text-transform: none;
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.editorFormatado h3,
+.textoFolha h3,
+.editorFormatado h4,
+.textoFolha h4,
+.editorFormatado h5,
+.textoFolha h5 {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.editorFormatado blockquote,
+.textoFolha blockquote {
+  border-left: 3px solid var(--dourado);
+  padding-left: 1.25rem;
+  color: var(--cinza);
+  margin: 0.6rem 0;
+}
+
+.editorFormatado ul,
+.textoFolha ul,
+.editorFormatado ol,
+.textoFolha ol {
+  padding-left: 1.5rem;
+  margin: 0.6rem 0;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.editorFormatado li,
+.textoFolha li {
+  margin: 0.2rem 0;
 }
 
 /* ==========================================================================
@@ -395,28 +422,158 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes fadeInfo {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @media (max-width: 768px) {
   .containerGeral {
     flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 120px);
   }
-  
+
   .sidebarDiario {
     width: 100%;
-    height: 400px;
+    height: 360px;
     border-right: none;
     border-bottom: 1px solid rgba(179, 146, 78, 0.15);
   }
-  
+
   .corpoFolha {
     padding: 1.5rem;
   }
 
   .headerFolha {
     padding: 1rem 1.5rem;
+  }
+}
+.containerGeral :global(.modoJogoHistorico) &,
+.conteudoDiario {
+  min-width: 0;
+}
+
+.containerGeral:has(.sidebarDiario:only-child) {
+  height: 100%;
+}
+.btnExcluir {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnExcluir:hover {
+  background: rgba(185, 28, 28, 0.25);
+  border-color: #f87171;
+  color: #fff;
+}
+
+.toastRetroceder {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  width: min(390px, calc(100vw - 48px));
+  background: #14120e;
+  border: 1px solid var(--dourado, #c9a227);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  animation: entrarToast 0.2s ease-out;
+}
+
+.toastConteudo {
+  display: flex;
+  flex-direction: column;
+}
+
+.toastLinhaTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.85rem 1rem 0.75rem;
+}
+
+.toastTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--branco, #ffffff);
+  font-size: 0.85rem;
+}
+
+.toastTexto small {
+  color: #9ca3af;
+  font-size: 0.74rem;
+}
+
+.btnRetroceder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--dourado, #c9a227);
+  color: var(--preto2, #0b0b0b);
+  border: none;
+  border-radius: 5px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btnRetroceder:hover {
+  filter: brightness(1.08);
+}
+
+.btnRetroceder:active {
+  transform: scale(0.97);
+}
+
+.barraTempoTrilha {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(201, 162, 39, 0.22);
+}
+
+.barraTempoPreenchimento {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dourado, #c9a227);
+  transform-origin: left center;
+  will-change: transform;
+  animation: regressaoTempo 5000ms linear forwards;
+}
+
+@keyframes entrarToast {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes regressaoTempo {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }

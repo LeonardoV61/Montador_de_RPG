@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, User, Map, Album, Sparkles, PawPrint, BookOpen, Skull, Gem, Backpack, Swords, Play } from "lucide-react";
+import { LayoutDashboard, Users, Map, Album, Sparkles, PawPrint, BookOpen, Skull, Gem, Backpack, Play } from "lucide-react";
 import styles from "./styles.BarraL.module.css";
 import { useEffect } from "react";
 
@@ -11,7 +11,7 @@ export default function BarraL({
   onNovaCena
 }) {
   useEffect(() => {
-    setMenuAtivo("dashboard");
+    setMenuAtivo((menuAtual) => (menuAtual === "perfil" ? menuAtual : "dashboard"));
   }, [roleAtiva, setMenuAtivo]);
 
   function mudarMenu(e, menu) {
@@ -22,7 +22,14 @@ export default function BarraL({
 
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.usuario} onClick={(e) => { e.preventDefault(); setRoleAtiva("jogador"); setMenuAtivo("perfil"); }}>
+      <div
+        className={styles.usuario}
+        onClick={(e) => {
+          e.preventDefault();
+          setMenuAtivo("perfil");
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      >
         <div className={`${styles.avatar} ${styles.small}`} style={{ overflow: "hidden", position: "relative" }}>
           <img
             src={imagem}
@@ -54,7 +61,6 @@ export default function BarraL({
             </a>
 
             <a href="#" className={menuAtivo === "mapas" ? styles.active : ""} onClick={(e) => mudarMenu(e, "mapas")}>
-              <Map size={18} />
               Mapas & Cenas
             </a>
 
@@ -121,9 +127,9 @@ export default function BarraL({
               Personagens
             </a>
 
-            <a href="#" className={menuAtivo === "perfil" ? styles.active : ""} onClick={(e) => mudarMenu(e, "perfil")}>
-              <User size={18} />
-              Perfil
+            <a href="#" className={menuAtivo === "diario" ? styles.active : ""} onClick={(e) => mudarMenu(e, "diario")}>
+              <BookOpen size={18} />
+              Diário
             </a>
 
             <p className={styles.menuTitle}>FERRAMENTAS</p>
@@ -136,11 +142,6 @@ export default function BarraL({
             <a href="#" className={menuAtivo === "habilidades" ? styles.active : ""} onClick={(e) => mudarMenu(e, "habilidades")}>
               <Sparkles size={18} />
               Habilidades
-            </a>
-
-            <a href="#" className={menuAtivo === "diario" ? styles.active : ""} onClick={(e) => mudarMenu(e, "diario")}>
-              <BookOpen size={18} />
-              Diário
             </a>
 
             <a href="#" className={menuAtivo === "eventos" ? styles.active : ""} onClick={(e) => mudarMenu(e, "eventos")}>

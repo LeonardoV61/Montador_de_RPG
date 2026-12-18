@@ -56,6 +56,7 @@
 .tagGrupo {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .tagCampanhaLeitura {
@@ -81,6 +82,16 @@
   background: rgba(224, 168, 0, 0.15);
   border: 1px solid rgba(224, 168, 0, 0.4);
   color: #e0a800;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.tagStandByLeitura {
+  background: rgba(59, 158, 255, 0.14);
+  border: 1px solid rgba(59, 158, 255, 0.4);
+  color: #6ab7ff;
   font-size: 0.75rem;
   padding: 0.25rem 0.7rem;
   border-radius: 4px;
@@ -324,6 +335,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  gap: 1rem;
 }
 
 .subHeaderInterno h3 {
@@ -362,42 +374,13 @@
 }
 
 /* ==========================================================================
-   SELETOR DE CAMPANHAS INTEGRADAS
-   ========================================================================== */
-.controleCampanhaWrapper {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: #0f0b0a;
-  padding: 1rem 1.5rem;
-  border: 1px solid rgba(179, 146, 78, 0.15);
-  border-radius: 6px;
-}
-
-.seletorCampanha {
-  background: #090706;
-  border: 1px solid #2a201d;
-  color: #fff;
-  padding: 0.55rem 1rem;
-  border-radius: 4px;
-  font-family: 'Cinzel', serif, sans-serif;
-  font-size: 0.9rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.seletorCampanha:focus {
-  border-color: var(--dourado);
-}
-
-/* ==========================================================================
-   GRID DE CONJURAÇÃO DE LOOT & CARD DESIGN (MÓDULO COMPATÍVEL)
+   GRID DE CONJURAÇÃO DE LOOT & CARD DESIGN PADRONIZADO
    ========================================================================== */
 .gridLivros {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
 .cardLivro {
@@ -407,6 +390,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 365px;
   transition: all 0.25s ease;
 }
 
@@ -414,11 +398,39 @@
   border-color: var(--dourado);
   transform: translateY(-4px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+  position: relative;
+}
+
+.cardLivro,
+.gridCubos > .cardLivro,
+.gridLivros > .cardLivro,
+.gridLivrosExpandido > .cardLivro {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  flex: 0 0 245px;
+}
+
+.cardAvulsoAlinhado {
+  margin-top: 89px;
+}
+
+@media (max-width: 768px) {
+  .cardLivro {
+    height: auto;
+    min-height: 350px;
+  }
+
+  .cardAvulsoAlinhado {
+    margin-top: 0;
+  }
 }
 
 .capaLivroContainer {
   width: 100%;
-  height: 140px;
+  height: 120px;
+  flex-shrink: 0;
   position: relative;
   overflow: hidden;
   background: #15100e;
@@ -456,8 +468,10 @@
   height: 100%;
   background: linear-gradient(to top, rgba(9, 7, 6, 0.9) 0%, transparent 100%);
   display: flex;
+  justify-content: space-between;
   align-items: flex-end;
-  padding: 0.8rem;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
 }
 
 .badgeCategoriaCapa {
@@ -469,56 +483,102 @@
   border-radius: 4px;
   text-transform: uppercase;
   font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-/* Modificadores de Cores por Raridade baseados nas tags de categoria */
-.raridade-raro { color: #3b9eff !important; border-color: rgba(59, 158, 255, 0.4) !important; }
-.raridade-épico { color: #a985f1 !important; border-color: rgba(111, 66, 193, 0.4) !important; }
-.raridade-lendário { color: var(--dourado) !important; border-color: rgba(179, 146, 78, 0.6) !important; filter: drop-shadow(0 0 4px rgba(179, 146, 78, 0.3)); }
-.raridade-externo { color: #e0a800 !important; border-color: rgba(224, 168, 0, 0.4) !important; }
+.badgeStandByCapa {
+  font-size: 0.6rem;
+  color: #6ab7ff;
+  background: rgba(11, 24, 38, 0.9);
+  border: 1px solid rgba(59, 158, 255, 0.45);
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Modificadores de Cores por Raridade */
+.raridade-raro {
+  color: #3b9eff !important;
+  border-color: rgba(59, 158, 255, 0.4) !important;
+}
+.raridade-épico {
+  color: #a985f1 !important;
+  border-color: rgba(111, 66, 193, 0.4) !important;
+}
+.raridade-lendário {
+  color: var(--dourado) !important;
+  border-color: rgba(179, 146, 78, 0.6) !important;
+  filter: drop-shadow(0 0 4px rgba(179, 146, 78, 0.3));
+}
+.raridade-externo {
+  color: #e0a800 !important;
+  border-color: rgba(224, 168, 0, 0.4) !important;
+}
 
 .livroInfoCorpo {
-  padding: 1.2rem;
+  padding: 1rem 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.55rem;
   flex: 1;
+  min-height: 0;
 }
 
 .livroMetaHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .livroVersao {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #9c8b82;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.badgeMana {
+.badgeCusto {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 0.65rem;
-  color: #3b9eff;
-  background: rgba(0, 123, 255, 0.1);
-  border: 1px solid rgba(0, 123, 255, 0.2);
+  color: #e0a800;
+  background: rgba(224, 168, 0, 0.1);
+  border: 1px solid rgba(224, 168, 0, 0.25);
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
   font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.livroInfoCorpo h4 {
+.tituloCardPadronizado {
   font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: #fff;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5rem;
 }
 
 .descricaoLivroShort {
   font-size: 0.8rem;
   color: #777;
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -526,6 +586,40 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.grupoBotoesCard {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.grupoBotoesCard .btnAbrirLivro,
+.grupoBotoesCard .btnInstalarLivro {
+  flex: 1;
+  margin-top: 0;
+}
+
+.btnSecundarioIcone {
+  background: #161110;
+  border: 1px solid #332623;
+  color: #ebdccb;
+  padding: 0.55rem 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btnSecundarioIcone:hover {
+  border-color: var(--dourado);
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.08);
 }
 
 .btnAbrirLivro {
@@ -543,6 +637,7 @@
   justify-content: center;
   gap: 6px;
   transition: all 0.2s;
+  flex-shrink: 0;
 }
 
 .btnAbrirLivro:hover {
@@ -566,11 +661,361 @@
   justify-content: center;
   gap: 6px;
   transition: all 0.2s;
+  flex-shrink: 0;
 }
 
 .btnInstalarLivro:hover {
   background: var(--dourado);
   color: #000;
+}
+
+/* ==========================================================================
+   PACOTES, CUBOS, LEQUE E EXPANSÃO EM RETÂNGULO
+   ========================================================================== */
+.blocoSecaoTodos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.divisorSecao {
+  border: none;
+  border-top: 1px solid rgba(179, 146, 78, 0.25);
+  margin: 0.5rem 0;
+}
+
+.gridCubos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.gridCubos > .cardLivro {
+  flex: 0 0 245px;
+  max-width: 100%;
+}
+
+.cuboPacote {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  height: 365px;
+  flex: 0 0 245px;
+  background: #0d0a08;
+  border: 1px solid rgba(179, 146, 78, 0.3);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cuboPacote:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.topoCubo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contadorPasta {
+  font-size: 0.72rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.25);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.lequeVisual {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.cartaLeque {
+  position: absolute;
+  width: 84px;
+  height: 112px;
+  background: #15100e;
+  border: 1.5px solid var(--dourado);
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartaEsquerda {
+  transform: translateX(-44px) translateY(5px) rotate(-15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaDireita {
+  transform: translateX(44px) translateY(5px) rotate(15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaCentro {
+  transform: translateY(0) rotate(0deg);
+  z-index: 2;
+  background: linear-gradient(165deg, #211914 0%, #0e0a08 100%);
+}
+
+.cuboPacote:hover .cartaEsquerda {
+  transform: translateX(-54px) translateY(4px) rotate(-20deg);
+}
+
+.cuboPacote:hover .cartaDireita {
+  transform: translateX(54px) translateY(4px) rotate(20deg);
+}
+
+.cuboPacote:hover .cartaCentro {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.iconeCartaLeque {
+  color: var(--dourado);
+}
+
+.tituloCartaLeque {
+  font-family: "Cinzel", serif;
+  font-size: 0.58rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  max-height: 2.4em;
+  overflow: hidden;
+}
+
+.seloQtdCartas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.14);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeCubo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.rodapeCubo h4 {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  color: #fff;
+  margin: 0;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.38rem;
+}
+
+.btnBaixarPacoteCubo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: auto;
+  background: rgba(179, 146, 78, 0.15);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.48rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacoteCubo:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+.pacoteRetanguloExpandido {
+  grid-column: 1 / -1;
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(18, 13, 10, 0.88);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.cabecalhoRetangulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cabecalhoRetangulo p {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: #9c8b82;
+}
+
+.pastaLinhaTopo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.pastaAcoes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btnBaixarPacote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(179, 146, 78, 0.16);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacote:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+.btnRecolherCubo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #161110;
+  border: 1px solid #332623;
+  color: #ebdccb;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.48rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnRecolherCubo:hover {
+  border-color: var(--dourado);
+  color: var(--dourado);
+}
+
+.tagPacoteCompleto {
+  font-size: 0.72rem;
+  color: #8ce99a;
+  background: rgba(40, 167, 69, 0.12);
+  border: 1px solid rgba(40, 167, 69, 0.4);
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.gridLivrosExpandido {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 8px 4px 10px;
+}
+
+/* ==========================================================================
+   BADGES DE STAND-BY E MEMÓRIA
+   ========================================================================== */
+.badgeStandByContador {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #6ab7ff;
+  background: rgba(59, 158, 255, 0.1);
+  border: 1px solid rgba(59, 158, 255, 0.35);
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acoesExternos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badgeMemoriaTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeMemoria {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #ebdccb;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(179, 146, 78, 0.25);
 }
 
 /* ==========================================================================
@@ -604,15 +1049,23 @@
     width: 100%;
     justify-content: center;
   }
+  .acoesExternos {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cuboPacote {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 350px;
+    flex: 1 1 100%;
+  }
   .layoutLeituraLivro {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
   .fichaTecnicaMagia {
     padding: 1rem;
-  }
-  .controleCampanhaWrapper {
-    flex-direction: column;
-    align-items: stretch;
   }
 }

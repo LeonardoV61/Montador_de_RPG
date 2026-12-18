@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router-dom";
 import Home from "../pages/Home.jsx";
 import LoginUser from "../pages/LoginUser.jsx";
 import UserMenu from "../pages/UserMenu.jsx";
-import PlayerPanel from "../pages/PlayerPanel.jsx";
 import Jogo from "../pages/Jogo/Jogo.jsx";
 import ErrorPage from "../pages/ErrorPage.jsx";
 import OAuth2Redirect from "../pages/OAuth2Redirect.jsx";
@@ -37,15 +36,10 @@ const Router = () =>
     {
       path: "/menu",
       element: (
-        <ProtectedRoute>
+        // <ProtectedRoute>
           <UserMenu />
-        </ProtectedRoute>
+        // </ProtectedRoute>
       ),
-      errorElement: <ErrorPage />,
-    },
-    {
-      path: "/player",
-      element: <PlayerPanel />,
       errorElement: <ErrorPage />,
     },
     {

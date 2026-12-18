@@ -7,11 +7,14 @@ export default function CampanhaP({ campanha, onAbrirLobby, onDeletar }) {
   const [papelReal, setPapelReal] = useState(null);
 
   useEffect(() => {
+    let ativo = true;
+
     async function buscarPapelNaCampanha() {
       try {
         const res = await campanhaService.buscarMinhaRole(campanha.id);
         const dados = res?.data !== undefined ? res.data : res;
 
+        if (!ativo) return;
         if (dados && typeof dados === "object" && dados.papel) {
           setPapelReal(dados.papel.trim().toLowerCase());
         } else if (typeof dados === "string") {
@@ -23,7 +26,10 @@ export default function CampanhaP({ campanha, onAbrirLobby, onDeletar }) {
     }
 
     if (campanha?.id) buscarPapelNaCampanha();
-  }, [campanha.id]);
+    return () => {
+      ativo = false;
+    };
+  }, [campanha?.id]);
 
   function handleDeletar(e) {
     e.stopPropagation();
@@ -40,7 +46,6 @@ export default function CampanhaP({ campanha, onAbrirLobby, onDeletar }) {
     setConfirmando(false);
   }
 
-  // status pode vir como "status" ou "Status" dependendo do back
   const statusValor = campanha.status ?? campanha.Status;
 
   return (
@@ -48,30 +53,36 @@ export default function CampanhaP({ campanha, onAbrirLobby, onDeletar }) {
       <div className={styles.info}>
         <h4>{campanha.nome}</h4>
 
-        {/* sistema logo abaixo do nome */}
         {campanha.sistemaNome && (
           <span className={styles.sistema}>{campanha.sistemaNome}</span>
         )}
 
-        {campanha.descricao && (
-          <p>{campanha.descricao}</p>
-        )}
+        {campanha.descricao && <p>{campanha.descricao}</p>}
       </div>
 
       <div className={styles.acoes} onClick={(e) => e.stopPropagation()}>
-        <span className={`${styles.status} ${
-          statusValor === "ATIVA"     ? styles.ativa    :
-          statusValor === "PAUSADA"   ? styles.pausada  : styles.finalizada
-        }`}>
-          {statusValor}
+        <span
+          className={`${styles.status} ${
+            statusValor === "ATIVA"
+              ? styles.ativa
+              : statusValor === "PAUSADA"
+              ? styles.pausada
+              : styles.finalizada
+          }`}
+        >
+          {statusValor || "—"}
         </span>
 
-        {papelReal === "mestre" && (
-          confirmando ? (
+        {papelReal === "mestre" &&
+          (confirmando ? (
             <div className={styles.confirmar}>
               <span className={styles.confirmarTexto}>Deletar?</span>
-              <button className={styles.btnSim} onClick={handleDeletar}>Sim</button>
-              <button className={styles.btnNao} onClick={handleCancelar}>Não</button>
+              <button className={styles.btnSim} onClick={handleDeletar}>
+                Sim
+              </button>
+              <button className={styles.btnNao} onClick={handleCancelar}>
+                Não
+              </button>
             </div>
           ) : (
             <button
@@ -79,15 +90,23 @@ export default function CampanhaP({ campanha, onAbrirLobby, onDeletar }) {
               title="Deletar campanha"
               onClick={handleDeletar}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <polyline points="3 6 5 6 21 6" />
                 <path d="M19 6l-1 14H6L5 6" />
                 <path d="M10 11v6M14 11v6" />
                 <path d="M9 6V4h6v2" />
               </svg>
             </button>
-          )
-        )}
+          ))}
       </div>
     </li>
   );

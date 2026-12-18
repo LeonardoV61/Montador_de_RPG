@@ -44,13 +44,57 @@
   flex: 1; /* Ocupa o espaço central disponível */
 }
 
-.pontoAtivo {
+.pontoSessao {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4caf69;
-  box-shadow: 0 0 6px rgba(76, 175, 105, 0.6);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+.pontoAtivo {
+  background: #4caf69;
+  box-shadow: 0 0 6px rgba(76, 175, 105, 0.65);
+}
+
+.pontoPausado {
+  background: #d4a24c;
+  box-shadow: 0 0 6px rgba(212, 162, 76, 0.55);
+}
+
+.pontoConectando {
+  background: #60a5fa;
+  box-shadow: 0 0 6px rgba(96, 165, 250, 0.65);
+  animation: pulsoSessao 1.4s ease-in-out infinite;
+}
+
+.pontoEncerrado {
+  background: #af4c4c;
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+.badgeStatus {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dourado2);
+  border: 1px solid rgba(213, 176, 110, 0.35);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+@keyframes pulsoSessao {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
 
 /* NOVO: Container que agrupa a lista de jogadores colada com os botões */
 .grupoDireita {

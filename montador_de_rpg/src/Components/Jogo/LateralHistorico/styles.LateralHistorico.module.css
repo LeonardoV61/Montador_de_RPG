@@ -20,7 +20,7 @@
   transition: width 0.25s ease-in-out;
 }
 .lateralHistorico.expandido {
-  width: 850px; /* 280px da barra original + 700px de área extra para as notas */
+  width: min(1120px, calc(100vw - 60px));
 }
 
 .historicoAbas {

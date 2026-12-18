@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
 .wikiContainer {
   display: grid;
   grid-template-columns: 300px 1fr;
-  gap: 0; 
+  gap: 0;
   width: 100%;
   height: calc(100vh - 120px);
   background: var(--fundo2);
@@ -14,10 +16,9 @@
 /* --- BARRA LATERAL DA WIKI --- */
 .sidebarWiki {
   background: var(--fundo);
-  /* border-right: 1px solid rgba(179, 146, 78, 0.1); */
   display: flex;
   flex-direction: column;
-  height: 100%; /* Fixa a altura na mesma do container */
+  height: 100%;
   overflow: hidden;
 }
 
@@ -45,7 +46,8 @@
   transition: all 0.2s;
 }
 
-.btnCategoria:hover, .catAtiva {
+.btnCategoria:hover,
+.catAtiva {
   border-color: var(--dourado);
   color: var(--dourado);
   background: var(--preto);
@@ -68,7 +70,6 @@
   align-items: center;
   font-size: 0.8rem;
   color: var(--branco);
-  /* font-weight: bold; */
   margin-bottom: 0.5rem;
 }
 
@@ -104,7 +105,8 @@
   transition: all 0.15s;
 }
 
-.itemArtigo:hover, .artigoSelecionado {
+.itemArtigo:hover,
+.artigoSelecionado {
   background: var(--preto);
   border-color: var(--fundo2);
   color: var(--branco);
@@ -119,17 +121,25 @@
 
 /* --- ÁREA DE CONTEÚDO --- */
 .conteudoWiki {
-  padding: 2.5rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  height: 100%; /* Fixa a altura */
+  height: 100%;
+  overflow: hidden;
+}
+
+.gradeArtigo {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  height: 100%;
   overflow: hidden;
 }
 
 .painelArtigo {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   height: 100%;
   overflow: hidden;
 }
@@ -143,7 +153,6 @@
 }
 
 .tagCategoria {
-  /* background: rgba(179, 146, 78, 0.1); */
   border: 1px solid var(--dourado);
   color: var(--dourado);
   padding: 0.3rem 0.8rem;
@@ -153,7 +162,14 @@
   letter-spacing: 1px;
 }
 
-.btnEditar, .btnSalvar {
+.acoesArtigo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btnEditar,
+.btnSalvar {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -182,63 +198,360 @@
   color: var(--preto2);
 }
 
-.tituloArtigo {
-  font-family: 'Cinzel', serif, sans-serif;
-  color: var(--dourado);
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
 .textoArtigo {
   color: var(--branco);
   line-height: 1.7;
   font-size: 1.05rem;
-  white-space: pre-wrap; /* Mantém as quebras de linha */
 }
 
 .corpoArtigo {
+  position: relative;
   flex: 1;
-  overflow-y: auto; /* O texto da lore ou o formulário rolam aqui dentro de forma independente */
-  padding-right: 1rem;
-  
-  /* Scrollbar customizada */
+  overflow-y: auto;
+  padding-left: 0.25rem;
+  padding-right: 0.75rem;
   scrollbar-width: thin;
   scrollbar-color: var(--fundo) transparent;
 }
 
-/* --- CAMPOS DE EDIÇÃO --- */
+/* --- CAMPOS DE EDIÇÃO & MENU FLUTUANTE --- */
 .formularioEdicao {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   height: 100%;
 }
 
-.inputTitulo {
-  background: var(--preto2);
-  border: 1px solid var(--preto);
-  color: var(--branco);
-  padding: 0.75rem;
-  font-size: 1.5rem;
-  font-family: 'Cinzel', serif;
-  border-radius: 4px;
-}
-
-.inputTitulo:focus, .textareaConteudo:focus {
+.editorFormatado:focus {
   outline: none;
   border-color: var(--dourado);
 }
 
-.textareaConteudo {
+.menuFlutuante {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--preto);
+  border: 1px solid var(--dourado);
+  border-radius: 6px;
+  padding: 4px 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.menuFlutuante button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--branco);
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menuFlutuante button:hover {
+  border-color: var(--dourado);
+  color: var(--dourado);
+  background: var(--preto2);
+}
+
+.editorFormatado {
   background: var(--preto2);
   border: 1px solid var(--preto);
   color: var(--branco);
-  padding: 1rem;
-  font-size: 1rem;
-  line-height: 1.6;
-  flex: 1; /* Faz a área de texto expandir até o final do espaço disponível */
-  resize: none; /* Como o container é fixo, desativamos o resize manual para não quebrar o layout */
+  padding: 1rem 1rem 1rem 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  flex: 1;
+  overflow-y: auto;
   border-radius: 4px;
+}
+
+.editorFormatado h1,
+.textoArtigo h1,
+.editorFormatado h2,
+.textoArtigo h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-variant: normal;
+  text-transform: none;
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.editorFormatado h3,
+.textoArtigo h3,
+.editorFormatado h4,
+.textoArtigo h4,
+.editorFormatado h5,
+.textoArtigo h5 {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.25;
+}
+
+.editorFormatado blockquote,
+.textoArtigo blockquote {
+  border-left: 3px solid var(--dourado);
+  padding-left: 1.25rem;
+  color: var(--cinza);
+  margin: 0.6rem 0;
+}
+
+.editorFormatado ul,
+.textoArtigo ul,
+.editorFormatado ol,
+.textoArtigo ol {
+  padding-left: 1.5rem;
+  margin: 0.6rem 0;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.editorFormatado li,
+.textoArtigo li {
+  margin: 0.2rem 0;
+}
+
+/* --- COLUNA LATERAL DIREITA --- */
+.colunaExtraWiki {
+  display: grid;
+  grid-template-rows: 1fr 1.35fr;
+  gap: 1rem;
+  height: 100%;
+  border-left: 1px solid var(--dourado);
+  padding-left: 1.2rem;
+  overflow: hidden;
+}
+
+.blocoImgWiki {
+  position: relative;
+  background: var(--preto2);
+  border: 1px dashed var(--fundo3);
+  border-radius: 6px;
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.blocoImgWiki:hover,
+.blocoImgArrastando {
+  border-color: var(--dourado);
+  background: rgba(201, 162, 39, 0.06);
+}
+
+.imagemArtigoCheia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.btnRemoverImagem {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(14, 12, 10, 0.85);
+  border: 1px solid var(--dourado);
+  color: var(--branco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btnRemoverImagem:hover {
+  background: var(--vermelho, #ba1a1a);
+  border-color: var(--vermelho, #ba1a1a);
+  color: #fff;
+}
+
+.placeholderBloco {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cinza);
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.blocoIaWiki {
+  background: var(--preto2);
+  border: 1px solid var(--fundo3);
+  border-radius: 6px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: hidden;
+}
+
+.blocoCabecalho {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  color: var(--dourado);
+  letter-spacing: 0.08em;
+}
+
+.avisoSemApi {
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid var(--dourado);
+  color: var(--branco);
+  border-radius: 4px;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.inputChatIa {
+  background: var(--fundo);
+  border: 1px solid var(--fundo3);
+  color: var(--branco);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+  width: 100%;
+}
+
+.inputChatIa:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.painelDiff {
+  background: var(--fundo);
+  border: 1px solid var(--fundo3);
+  border-radius: 4px;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 125px;
+  overflow-y: auto;
+}
+
+.diffCabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--cinza);
+}
+
+.btnAprovarDiff {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(46, 160, 67, 0.2);
+  border: 1px solid #2ea043;
+  color: #7ee787;
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diffLinhas {
+  font-family: monospace;
+  font-size: 0.74rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.diffAdicao {
+  background: rgba(46, 160, 67, 0.18);
+  color: #7ee787;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+.diffRemocao {
+  background: rgba(248, 81, 73, 0.18);
+  color: #ffa198;
+  text-decoration: line-through;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+.diffIgual {
+  color: var(--cinza);
+  padding: 0.1rem 0.3rem;
+}
+
+.chatIaLista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.msgUser {
+  align-self: flex-end;
+  background: var(--fundo3);
+  color: var(--branco);
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  max-width: 90%;
+}
+
+.msgIa {
+  align-self: flex-start;
+  background: var(--fundo);
+  border: 1px solid var(--fundo3);
+  color: var(--cinza);
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  max-width: 90%;
+}
+
+.formChatIa {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.btnEnviarIa {
+  background: var(--dourado);
+  color: var(--preto2);
+  border: none;
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnEnviarIa:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .semArtigo {
@@ -252,23 +565,157 @@
   text-align: center;
 }
 
-/* --- RESPONSIVIDADE INTERMEDIÁRIA E MOBILE --- */
+/* --- RESPONSIVIDADE --- */
 @media (max-width: 1080px) {
   .wikiContainer {
-    margin-left: 0rem;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .gradeArtigo {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .colunaExtraWiki {
+    border-left: none;
+    border-top: 1px solid var(--dourado);
+    padding-left: 0;
+    padding-top: 1rem;
+    grid-template-rows: auto auto;
+    height: auto;
+    overflow: visible;
   }
 }
 
 @media (max-width: 768px) {
   .wikiContainer {
-    grid-template-columns: 1fr; /* Vira coluna única */
+    grid-template-columns: 1fr;
     border-radius: 0;
     border-left: none;
     border-right: none;
   }
-  
+
   .sidebarWiki {
     border-right: none;
     border-bottom: 1px solid var(--fundo);
+  }
+}
+
+.btnExcluir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnExcluir:hover {
+  background: rgba(185, 28, 28, 0.25);
+  border-color: #f87171;
+  color: #fff;
+}
+
+.toastRetroceder {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  width: min(390px, calc(100vw - 48px));
+  background: #14120e;
+  border: 1px solid var(--dourado, #c9a227);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  animation: entrarToast 0.2s ease-out;
+}
+
+.toastConteudo {
+  display: flex;
+  flex-direction: column;
+}
+
+.toastLinhaTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.85rem 1rem 0.75rem;
+}
+
+.toastTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--branco, #ffffff);
+  font-size: 0.85rem;
+}
+
+.toastTexto small {
+  color: #9ca3af;
+  font-size: 0.74rem;
+}
+
+.btnRetroceder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--dourado, #c9a227);
+  color: var(--preto2, #0b0b0b);
+  border: none;
+  border-radius: 5px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.barraTempoTrilha {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(201, 162, 39, 0.22);
+}
+
+.barraTempoPreenchimento {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dourado, #c9a227);
+  transform-origin: left center;
+  will-change: transform;
+  animation: regressaoTempo 5000ms linear forwards;
+}
+
+@keyframes entrarToast {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes regressaoTempo {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
   }
 }

@@ -1,27 +1,8 @@
-// import axios from 'axios';
-
-// const api = axios.create({
-//     baseURL: import.meta.env.VITE_API_URL,
-//     withCredentials: true
-// });
-
-// // Interceptor: Se houver um token salvo, adiciona no cabeçalho de toda requisição
-// api.interceptors.request.use((config) => {
-//     const token = localStorage.getItem("token");
-//     if (token) {
-//         config.headers.Authorization = `Bearer ${token}`;
-//     }
-//     return config;
-// }, (error) => {
-//     return Promise.reject(error);
-// });
-
-// export default api;
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://montadorderpgbackend-production.up.railway.app';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://montadorderpgbackend-production.up.railway.app";
 
 function getAuthHeaders() {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
@@ -29,22 +10,32 @@ async function request(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
 
   const defaultHeaders = {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
     ...getAuthHeaders(),
     ...options.headers,
   };
 
-  if (options.body && typeof options.body === 'object' && !(options.body instanceof FormData)) {
-    options.body = JSON.stringify(options.body);
-  }
-
-  const response = await fetch(url, {
+  const fetchOptions = {
     ...options,
     headers: defaultHeaders,
-    credentials: 'include', // importante para o fluxo OAuth2
-  });
+    credentials: "include",
+  };
+
+  if (
+    fetchOptions.body &&
+    typeof fetchOptions.body === "object" &&
+    !(fetchOptions.body instanceof FormData)
+  ) {
+    fetchOptions.body = JSON.stringify(fetchOptions.body);
+  }
+
+  const response = await fetch(url, fetchOptions);
 
   if (!response.ok) {
+    if (response.status === 401 && !endpoint.startsWith("/auth/")) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("authenticated");
+    }
     const errorBody = await response.json().catch(() => null);
     const error = new Error(errorBody?.message || `Erro ${response.status}`);
     error.status = response.status;
@@ -56,11 +47,11 @@ async function request(endpoint, options = {}) {
 }
 
 const api = {
-  get: (endpoint, options = {}) => request(endpoint, { method: 'GET', ...options }),
-  post: (endpoint, body, options = {}) => request(endpoint, { method: 'POST', body, ...options }),
-  put: (endpoint, body, options = {}) => request(endpoint, { method: 'PUT', body, ...options }),
-  patch: (endpoint, body, options = {}) => request(endpoint, { method: 'PATCH', body, ...options }),
-  delete: (endpoint, options = {}) => request(endpoint, { method: 'DELETE', ...options }),
+  get: (endpoint, options = {}) => request(endpoint, { method: "GET", ...options }),
+  post: (endpoint, body, options = {}) => request(endpoint, { method: "POST", body, ...options }),
+  put: (endpoint, body, options = {}) => request(endpoint, { method: "PUT", body, ...options }),
+  patch: (endpoint, body, options = {}) => request(endpoint, { method: "PATCH", body, ...options }),
+  delete: (endpoint, options = {}) => request(endpoint, { method: "DELETE", ...options }),
 };
 
 export default api;

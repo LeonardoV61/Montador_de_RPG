@@ -36,3 +36,89 @@
   padding: 1px 5px;
   text-transform: uppercase;
 }
+
+.tituloInventario {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dourado2);
+  background: rgba(10, 8, 7, 0.6);
+  border-bottom: 1px solid rgba(179, 146, 78, 0.2);
+}
+
+.vazio {
+  font-size: 0.72rem;
+  color: #777;
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+.btnRemoverItem {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: transparent;
+  border: none;
+  color: #fca5a5;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.btnRemoverItem:hover { opacity: 1; }
+
+.formAddItem { display: flex; gap: 0.3rem; margin-top: 0.3rem; }
+.formAddItem input,
+.formAddItem select {
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(179, 146, 78, 0.2);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+}
+.formAddItem input { flex: 1; }
+.formAddItem button {
+  background: var(--dourado2);
+  border: none;
+  border-radius: 4px;
+  color: #111;
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+
+.secaoSaque {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--dourado2);
+  border-radius: 4px;
+  background: rgba(179, 146, 78, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.tituloSaque {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dourado2);
+}
+.itemSaque {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: #e4e4e7;
+}
+.itemSaque button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: 1px solid var(--dourado2);
+  color: var(--dourado2);
+  font-size: 0.66rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+}

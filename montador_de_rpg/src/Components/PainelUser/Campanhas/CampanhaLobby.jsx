@@ -216,7 +216,9 @@ export default function CampanhaLobby({ campanha, usuarioId, onVoltar, onStatusA
       localStorage.setItem("idSessaoAtiva", sessaoAtiva.id);
       const respCena = await cenaService.criar({ sessaoId: sessaoAtiva.id, nome: "Cena Inicial" });
       const cena = respCena?.data || respCena;
-      localStorage.setItem("idCenaAtiva", cena.id);
+      if (cena?.id) {
+        localStorage.setItem("idCenaAtiva", cena.id);
+      }
       navigate("/jogo");
     } catch {
       setErro("Erro ao iniciar sessão.");
@@ -246,10 +248,14 @@ export default function CampanhaLobby({ campanha, usuarioId, onVoltar, onStatusA
       localStorage.setItem("role_sessao_ativa", "jogador");
       localStorage.setItem("idCampanhaAtiva", campanha.id);
       localStorage.setItem("idSessaoAtiva", sessao.id);
-      if (meuPersonagem?.id) localStorage.setItem("instanciaAtiva", meuPersonagem.id);
+      if (meuPersonagem?.id) {
+        localStorage.setItem("instanciaAtiva", meuPersonagem.id);
+      }
       const respCena = await cenaService.buscarCenaAtiva(sessao.id).catch(() => null);
       const cena = respCena?.data || respCena;
-      if (cena?.id) localStorage.setItem("idCenaAtiva", cena.id);
+      if (cena?.id) {
+        localStorage.setItem("idCenaAtiva", cena.id);
+      }
       navigate("/jogo");
     } catch {
       setErro("Erro ao entrar na sessão.");

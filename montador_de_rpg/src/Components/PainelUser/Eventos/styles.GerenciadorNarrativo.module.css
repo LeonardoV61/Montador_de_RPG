@@ -3,10 +3,10 @@
    ========================================================================== */
 .containerGeral {
   width: 100%;
-  height: calc(100vh - 60px);
+  height: calc(100vh - 120px);
   display: flex;
   flex-direction: column;
-  background: rgba(14, 12, 10, 0.85); /* Fundo amadeirado de mesa tática */
+  background: rgba(14, 12, 10, 0.85);
   border: 1px solid rgba(179, 146, 78, 0.15);
   border-radius: 8px;
   overflow: hidden;
@@ -17,16 +17,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 0 2.5rem;
-  height: 80px;
+  min-height: 75px;
   background: #090807;
   border-bottom: 1px solid rgba(179, 146, 78, 0.1);
 }
 
 .abasPrincipais {
   display: flex;
-  gap: 1.5rem;
-  height: 100%;
+  gap: 1.25rem;
+  height: 75px;
   align-items: center;
 }
 
@@ -34,7 +35,7 @@
   background: transparent;
   border: none;
   color: #555;
-  font-family: 'Cinzel', serif, sans-serif;
+  font-family: "Cinzel", serif, sans-serif;
   font-size: 1rem;
   font-weight: bold;
   height: 100%;
@@ -43,6 +44,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -55,7 +57,7 @@
 }
 
 .abaPrincipalAtiva::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -1px;
   left: 0;
@@ -65,31 +67,43 @@
   box-shadow: 0 -2px 10px rgba(179, 146, 78, 0.5);
 }
 
-/* INTERRUPTOR DE ESTADO (Ativos vs Banco) */
-.controleSessaoEstado {
+.controlesDireitaHeader {
   display: flex;
-  background: #000;
-  border: 1px solid #221a12;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* FILTRO LEVE DE TIPO */
+.filtroTipoGrupo {
+  display: flex;
+  background: #050403;
+  border: 1px solid #261f18;
   padding: 2px;
   border-radius: 6px;
 }
 
-.btnEstado {
+.btnFiltroTipo {
   background: transparent;
   border: none;
-  color: #666;
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 0.4rem 1rem;
+  color: #6a6055;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-.btnEstadoAtivo {
+.btnFiltroTipo:hover {
+  color: #ccc;
+}
+
+.btnFiltroTipoAtivo {
   background: #1c150e;
   color: var(--dourado);
-  border: 1px solid rgba(179, 146, 78, 0.2);
+  border: 1px solid rgba(179, 146, 78, 0.25);
 }
 
 /* WRAPPER DE BUSCA */
@@ -99,17 +113,17 @@
   align-items: center;
 }
 
-.buscaIcon { 
-  position: absolute; 
-  left: 12px; 
-  color: #444; 
+.buscaIcon {
+  position: absolute;
+  left: 12px;
+  color: #444;
 }
 
 .buscaWrapper input {
   background: #0c0a08;
   border: 1px solid #261f18;
   color: #fff;
-  padding: 0.55rem 1rem 0.55rem 2.4rem;
+  padding: 0.52rem 1rem 0.52rem 2.3rem;
   border-radius: 4px;
   width: 220px;
   font-size: 0.85rem;
@@ -122,37 +136,51 @@
 }
 
 /* ÁREAS DE CONTEÚDO E SCROLL */
-.painelRolavel { 
-  flex: 1; 
-  overflow-y: auto; 
-  padding: 2.5rem; 
+.painelRolavel {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2.5rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(179, 146, 78, 0.2) transparent;
 }
 
-.secaoLayout { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 2rem; 
+.secaoLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-.subHeaderInterno { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
+.blocoSecaoTodos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.subHeaderInterno h3 { 
-  font-family: 'Cinzel', serif; 
-  font-size: 1.25rem; 
-  color: #fff; 
-  margin: 0 0 0.25rem 0; 
+.divisorSecao {
+  border: none;
+  border-top: 1px solid rgba(179, 146, 78, 0.25);
+  margin: 0.5rem 0;
 }
 
-.subHeaderInterno p { 
-  font-size: 0.85rem; 
-  color: #666; 
-  margin: 0; 
+.subHeaderInterno {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.subHeaderInterno h3 {
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+  color: #fff;
+  margin: 0 0 0.25rem 0;
+}
+
+.subHeaderInterno p {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
 }
 
 .btnImportar {
@@ -164,10 +192,11 @@
   color: var(--dourado);
   padding: 0.6rem 1.2rem;
   border-radius: 4px;
-  font-family: 'Cinzel', serif, sans-serif;
-  font-size: 0.85rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.82rem;
   font-weight: bold;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -177,41 +206,14 @@
   box-shadow: 0 0 12px rgba(179, 146, 78, 0.25);
 }
 
-/* SELETOR DE CAMPANHAS INTEGRADO */
-.controleCampanhaWrapper {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: #0f0b0a;
-  padding: 1rem 1.5rem;
-  border: 1px solid rgba(179, 146, 78, 0.15);
-  border-radius: 6px;
-}
-
-.seletorCampanha {
-  background: #090706;
-  border: 1px solid #2a201d;
-  color: #fff;
-  padding: 0.55rem 1rem;
-  border-radius: 4px;
-  font-family: 'Cinzel', serif, sans-serif;
-  font-size: 0.9rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.seletorCampanha:focus {
-  border-color: var(--dourado);
-}
-
 /* ==========================================================================
-   GRID E RENDERIZAÇÃO DOS ENCONTROS / PNJS
+   GRID E CARDS PADRONIZADOS
    ========================================================================== */
 .gridLivros {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
 .cardLivro {
@@ -221,6 +223,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 365px;
   transition: all 0.25s ease;
 }
 
@@ -228,11 +231,28 @@
   border-color: var(--dourado);
   transform: translateY(-4px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  position: relative;
+}
+
+.cardLivro,
+.gridCubos > .cardLivro,
+.gridLivros > .cardLivro,
+.gridLivrosExpandido > .cardLivro {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  flex: 0 0 245px;
+}
+
+.cardAvulsoAlinhado {
+  margin-top: 89px;
 }
 
 .capaLivroContainer {
   width: 100%;
-  height: 120px;
+  height: 112px;
+  flex-shrink: 0;
   position: relative;
   background: #14110e;
   display: flex;
@@ -245,12 +265,12 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(rgba(179, 146, 78, 0.1) 1px, transparent 0);
+  background-image: radial-gradient(rgba(179, 146, 78, 0.12) 1px, transparent 0);
   background-size: 10px 10px;
 }
 
-.imagemCapaIcone { 
-  color: rgba(179, 146, 78, 0.2); 
+.imagemCapaIcone {
+  color: rgba(179, 146, 78, 0.25);
   z-index: 1;
   transition: all 0.3s ease;
 }
@@ -260,97 +280,175 @@
   transform: scale(1.1);
 }
 
-.overlayCapa { 
-  position: absolute; 
-  bottom: 8px; 
-  left: 8px; 
+.overlayCapa {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(9, 8, 7, 0.92) 0%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.35rem;
+  padding: 0.65rem 0.75rem;
   z-index: 2;
 }
 
-.badgeCategoriaCapa { 
-  font-size: 0.65rem; 
-  color: var(--dourado); 
-  background: #000; 
-  padding: 0.2rem 0.5rem; 
-  border-radius: 4px; 
-  border: 1px solid #332717; 
+.badgeCategoriaCapa {
+  font-size: 0.62rem;
+  color: var(--dourado);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  border: 1px solid #332717;
   text-transform: uppercase;
   font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-/* INFO INTERNA DOS CARDS */
-.livroInfoCorpo { 
-  padding: 1.2rem; 
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.6rem; 
-  flex: 1; 
+.badgeStandByCapa {
+  font-size: 0.58rem;
+  color: #6ab7ff;
+  background: rgba(11, 24, 38, 0.92);
+  border: 1px solid rgba(59, 158, 255, 0.45);
+  padding: 0.16rem 0.4rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: bold;
+  white-space: nowrap;
 }
 
-.livroMetaHeader { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
+.livroInfoCorpo {
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  flex: 1;
+  min-height: 0;
 }
 
-.livroVersao { 
-  font-size: 0.75rem; 
-  color: #7a6e61; 
+.livroMetaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.livroVersao {
+  font-size: 0.72rem;
+  color: #8c7d6d;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.badgeStatusPnj { 
-  font-size: 0.65rem; 
-  color: #5ad677; 
-  background: rgba(40, 167, 69, 0.1); 
-  padding: 0.15rem 0.4rem; 
-  border-radius: 3px; 
-  font-weight: bold; 
+.badgeDestaque {
+  font-size: 0.62rem;
+  color: #ffd043;
+  background: rgba(224, 168, 0, 0.12);
+  border: 1px solid rgba(224, 168, 0, 0.25);
+  padding: 0.14rem 0.4rem;
+  border-radius: 3px;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.badgeRecompensaEnc { 
-  font-size: 0.65rem; 
-  color: #ffd043; 
-  background: rgba(224, 168, 0, 0.1); 
-  padding: 0.15rem 0.4rem; 
-  border-radius: 3px; 
-  font-weight: bold; 
+.tituloCardPadronizado {
+  font-family: "Cinzel", serif;
+  font-size: 0.98rem;
+  color: #fff;
+  margin: 0;
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.38rem;
 }
 
-.livroInfoCorpo h4 { 
-  font-family: 'Cinzel', serif; 
-  font-size: 1.05rem; 
-  color: #fff; 
-  margin: 0; 
+.descricaoLivroShort {
+  font-size: 0.78rem;
+  color: #7c756d;
+  line-height: 1.38;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.descricaoLivroShort { 
-  font-size: 0.8rem; 
-  color: #777; 
-  line-height: 1.4; 
-  display: -webkit-box; 
-  -webkit-line-clamp: 2; 
-  line-clamp: 2; 
-  -webkit-box-orient: vertical; 
-  overflow: hidden; 
+.linhaGatilhoCard {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: #d4b475;
+  background: rgba(179, 146, 78, 0.08);
+  border-left: 2px solid var(--dourado);
+  padding: 0.28rem 0.45rem;
+  border-radius: 0 4px 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
 }
 
-/* BOTÕES DE GERENCIAMENTO DA CRÔNICA */
+.linhaGatilhoCard span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* BOTÕES DE GERENCIAMENTO */
 .botoesContainerAcao {
   display: grid;
-  grid-template-columns: 70px 1fr;
-  gap: 8px;
+  grid-template-columns: 72px 1fr;
+  gap: 6px;
   margin-top: auto;
-  padding-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.grupoAcoesSecundarias {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+}
+
+.grupoAcoesSecundarias .btnInstalarLivro {
+  flex: 1;
+}
+
+.btnIconeStandBy {
+  background: rgba(59, 158, 255, 0.1);
+  border: 1px solid rgba(59, 158, 255, 0.35);
+  color: #6ab7ff;
+  padding: 0.48rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btnIconeStandBy:hover {
+  background: rgba(59, 158, 255, 0.22);
+  border-color: #6ab7ff;
 }
 
 .btnAbrirLivro {
   background: #14110e;
   border: 1px solid #332717;
-  color: #bbb;
-  font-size: 0.8rem;
+  color: #ccc;
+  font-size: 0.78rem;
   font-weight: bold;
-  padding: 0.5rem;
+  padding: 0.48rem;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s;
@@ -362,53 +460,425 @@
 }
 
 .btnInstalarLivro {
-  background: rgba(179, 146, 78, 0.1);
+  background: rgba(179, 146, 78, 0.12);
   border: 1px solid var(--dourado);
   color: var(--dourado);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: bold;
-  padding: 0.5rem;
+  padding: 0.48rem 0.55rem;
   border-radius: 4px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
-.btnInstalarLivro:hover { 
-  background: var(--dourado); 
-  color: #000; 
+.btnInstalarLivro:hover {
+  background: var(--dourado);
+  color: #000;
 }
 
 /* ==========================================================================
-   FILAS DE LEITURA INTERNA DO WIKI DO MESTRE (INSPEÇÃO)
+   ARQUITETURA EM CUBO / LEQUE / EXPANSÃO EM RETÂNGULO
    ========================================================================== */
-.telaLeituraWiki { 
-  width: 100%; 
-  height: 100%; 
-  display: flex; 
-  flex-direction: column; 
-  background: #050403; 
+.gridCubos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.gridCubos > .cardLivro {
+  flex: 0 0 245px;
+  max-width: 100%;
+}
+
+.cuboPacote {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  height: 365px;
+  flex: 0 0 245px;
+  background: #0d0a08;
+  border: 1px solid rgba(179, 146, 78, 0.3);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cuboPacote:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.topoCubo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contadorPasta {
+  font-size: 0.72rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.25);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.lequeVisual {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.cartaLeque {
+  position: absolute;
+  width: 84px;
+  height: 112px;
+  background: #14110e;
+  border: 1.5px solid var(--dourado);
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartaEsquerda {
+  transform: translateX(-44px) translateY(5px) rotate(-15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaDireita {
+  transform: translateX(44px) translateY(5px) rotate(15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaCentro {
+  transform: translateY(0) rotate(0deg);
+  z-index: 2;
+  background: linear-gradient(165deg, #211912 0%, #0e0b08 100%);
+}
+
+.cuboPacote:hover .cartaEsquerda {
+  transform: translateX(-54px) translateY(4px) rotate(-20deg);
+}
+
+.cuboPacote:hover .cartaDireita {
+  transform: translateX(54px) translateY(4px) rotate(20deg);
+}
+
+.cuboPacote:hover .cartaCentro {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.iconeCartaLeque {
+  color: var(--dourado);
+}
+
+.tituloCartaLeque {
+  font-family: "Cinzel", serif;
+  font-size: 0.58rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  max-height: 2.4em;
+  overflow: hidden;
+}
+
+.seloQtdCartas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.14);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeCubo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.rodapeCubo h4 {
+  font-family: "Cinzel", serif;
+  font-size: 0.95rem;
+  color: #fff;
+  margin: 0;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.38rem;
+}
+
+.rodapeCubo .btnBaixarPacoteCubo {
+  margin-top: auto;
+}
+
+.btnBaixarPacoteCubo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: rgba(179, 146, 78, 0.15);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.48rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacoteCubo:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+.pacoteRetanguloExpandido {
+  grid-column: 1 / -1;
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(18, 14, 10, 0.88);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.cabecalhoRetangulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cabecalhoRetangulo p {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: #9c8b7a;
+}
+
+.pastaLinhaTopo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.pastaAcoes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btnBaixarPacote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(179, 146, 78, 0.16);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacote:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+.btnRecolherCubo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #14110e;
+  border: 1px solid #332717;
+  color: #ddd;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.48rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnRecolherCubo:hover {
+  border-color: var(--dourado);
+  color: var(--dourado);
+}
+
+.tagPacoteCompleto {
+  font-size: 0.72rem;
+  color: #8ce99a;
+  background: rgba(40, 167, 69, 0.12);
+  border: 1px solid rgba(40, 167, 69, 0.4);
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.gridLivrosExpandido {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 8px 4px 10px;
+}
+
+/* ==========================================================================
+   BADGES DE STAND-BY, GATILHO E MEMÓRIA
+   ========================================================================== */
+.badgeStandByContador {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #6ab7ff;
+  background: rgba(59, 158, 255, 0.1);
+  border: 1px solid rgba(59, 158, 255, 0.35);
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acoesExternos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badgeMemoriaTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeMemoria {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #e4bcbc;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(179, 146, 78, 0.25);
+}
+
+.blocoGatilhoDetalhe {
+  background: rgba(179, 146, 78, 0.08);
+  border: 1px solid rgba(179, 146, 78, 0.3);
+  border-left: 3px solid var(--dourado);
+  border-radius: 6px;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.gatilhoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--dourado);
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 0.35rem;
+}
+
+.blocoGatilhoDetalhe p {
+  margin: 0;
+  color: #e8dcc6;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   WIKI / DETALHES
+   ========================================================================== */
+.telaLeituraWiki {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #050403;
   animation: abrirWikiMestre 0.2s ease-out;
 }
 
-.headerLeitura { 
-  display: flex; 
-  justify-content: space-between; 
+.headerLeitura {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 2.5rem; 
-  background: #090807; 
-  border-bottom: 1px solid #211b15; 
+  padding: 1.5rem 2.5rem;
+  background: #090807;
+  border-bottom: 1px solid #211b15;
 }
 
-.btnVoltar { 
-  background: transparent; 
-  border: 1px solid #332717; 
-  color: #aaa; 
-  padding: 0.5rem 1rem; 
-  border-radius: 4px; 
-  cursor: pointer; 
-  display: flex; 
-  align-items: center; 
-  gap: 6px; 
+.btnVoltar {
+  background: transparent;
+  border: 1px solid #332717;
+  color: #aaa;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
   transition: all 0.2s;
@@ -419,149 +889,174 @@
   border-color: var(--dourado);
 }
 
-.tagGrupo { 
-  display: flex; 
-  gap: 8px; 
+.tagGrupo {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.tagCampanhaLeitura { 
-  background: rgba(179, 146, 78, 0.1); 
-  border: 1px solid var(--dourado); 
-  color: var(--dourado); 
-  font-size: 0.75rem; 
-  padding: 0.25rem 0.7rem; 
-  border-radius: 4px; 
-  font-weight: bold; 
+.tagCampanhaLeitura {
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
-.tagPapelLeitura { 
-  background: #14110e; 
-  border: 1px solid #332717; 
-  color: #ccc; 
-  font-size: 0.75rem; 
-  padding: 0.25rem 0.7rem; 
-  border-radius: 4px; 
+.tagPapelLeitura {
+  background: #14110e;
+  border: 1px solid #332717;
+  color: #ccc;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
 }
 
-.tagStatusLeitura, .tagRecompensaLeitura { 
-  background: rgba(179, 146, 78, 0.2); 
-  color: #fff; 
-  font-size: 0.75rem; 
-  padding: 0.25rem 0.7rem; 
-  border-radius: 4px; 
-  font-weight: bold; 
+.tagStatusLeitura {
+  background: rgba(179, 146, 78, 0.2);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
-.corpoLeitura { 
-  flex: 1; 
-  padding: 3rem 4rem; 
-  overflow-y: auto; 
+.corpoLeitura {
+  flex: 1;
+  padding: 3rem 4rem;
+  overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(179, 146, 78, 0.3) transparent;
 }
 
-.layoutLeituraLivro { 
-  display: grid; 
-  grid-template-columns: 260px 1fr; 
-  gap: 3rem; 
-  max-width: 1100px; 
-  margin: 0 auto; 
+.layoutLeituraLivro {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.fichaTecnicaMagia { 
-  background: #090807; 
-  border: 1px solid #211b15; 
-  border-radius: 6px; 
-  padding: 1.5rem; 
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
-  gap: 1.5rem; 
+.fichaTecnicaMagia {
+  background: #090807;
+  border: 1px solid #211b15;
+  border-radius: 6px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.runaIconVisual { 
-  color: var(--dourado); 
-  filter: drop-shadow(0 0 5px rgba(179, 146, 78, 0.5)); 
+.runaIconWrapper {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #211b15;
+  padding-bottom: 0.75rem;
 }
 
-.atributosGrid { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 1rem; 
-  width: 100%; 
+.runaIconVisual {
+  color: var(--dourado);
+  filter: drop-shadow(0 0 5px rgba(179, 146, 78, 0.5));
 }
 
-.atributosGrid div strong { 
-  font-size: 0.75rem; 
-  text-transform: uppercase; 
-  color: #5a5045; 
+.atributosGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.atributosGrid div strong {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #7a6e61;
   letter-spacing: 0.5px;
 }
 
-.atributosGrid div p { 
-  margin: 0.2rem 0 0 0; 
-  font-size: 0.9rem; 
-  color: #ddd; 
+.atributosGrid div p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.9rem;
+  color: #ddd;
 }
 
-.textoLeituraWrapper { 
-  display: flex; 
-  flex-direction: column; 
+.textoLeituraWrapper {
+  display: flex;
+  flex-direction: column;
 }
 
-.tituloArtigoNpc { 
-  font-family: 'Cinzel', serif; 
-  color: var(--dourado); 
-  font-size: 2rem; 
-  margin: 0; 
+.tituloArtigoNpc {
+  font-family: "Cinzel", serif;
+  color: var(--dourado);
+  font-size: 2rem;
+  margin: 0;
   letter-spacing: 0.5px;
 }
 
-.divisorEstilizado { 
-  width: 100%; 
-  height: 1px; 
-  background: linear-gradient(to right, var(--dourado), transparent); 
-  margin: 1.5rem 0 2rem 0; 
+.divisorEstilizado {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--dourado), transparent);
+  margin: 1.25rem 0 1.75rem 0;
 }
 
-.textoLoreNpc { 
-  color: #ccc; 
-  font-size: 1rem; 
-  line-height: 1.7; 
-  white-space: pre-wrap; 
+.textoLoreNpc {
+  color: #ccc;
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
 }
 
-.caixaAlertaLeitura { 
-  margin-top: 3rem; 
-  background: rgba(179, 146, 78, 0.02); 
-  border: 1px dashed #332717; 
-  padding: 1rem; 
-  border-radius: 4px; 
-  display: flex; 
-  align-items: center; 
-  gap: 10px; 
-  color: #888; 
-  font-size: 0.85rem; 
+.caixaAlertaLeitura {
+  margin-top: 2.5rem;
+  background: rgba(179, 146, 78, 0.04);
+  border: 1px dashed #332717;
+  padding: 1rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  font-size: 0.85rem;
 }
 
 /* ==========================================================================
-   ANIMATION & RESPONSIVENESS (SUPORTE MOBILE INTEGRADO)
+   ANIMATION & RESPONSIVENESS
    ========================================================================== */
 @keyframes abrirWikiMestre {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 900px) {
-  .headerMenu {
+  .headerMenu,
+  .headerLeitura {
     flex-direction: column;
     height: auto;
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem;
     gap: 1rem;
     align-items: stretch;
   }
   .abasPrincipais {
+    height: auto;
     justify-content: space-around;
+  }
+  .btnAbaPrincipal {
+    padding: 0.65rem 0.25rem;
+  }
+  .buscaWrapper input {
+    width: 100%;
   }
   .subHeaderInterno {
     flex-direction: column;
@@ -571,6 +1066,14 @@
   .btnImportar {
     width: 100%;
     justify-content: center;
+  }
+  .cardLivro,
+  .cuboPacote {
+    height: auto;
+    min-height: 350px;
+  }
+  .cardAvulsoAlinhado {
+    margin-top: 0;
   }
   .layoutLeituraLivro {
     grid-template-columns: 1fr;

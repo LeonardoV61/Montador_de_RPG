@@ -402,9 +402,10 @@
    GRID DE CONJURAÇÃO & CARD DESIGN (SUBSTITUI CAPAS VERTICAIS POR RUNAS)
    ========================================================================== */
 .gridLivros {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
 .cardLivro {
@@ -421,6 +422,28 @@
   border-color: var(--dourado);
   transform: translateY(-4px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+  position: relative;
+}
+
+.cardLivro,
+.gridCubos > .cardLivro,
+.gridLivros > .cardLivro,
+.gridLivrosExpandido > .cardLivro {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  flex: 0 0 245px;
+}
+
+.cardAvulsoAlinhado {
+  margin-top: 89px;
+}
+
+@media (max-width: 768px) {
+  .cardAvulsoAlinhado {
+    margin-top: 0;
+  }
 }
 
 .capaLivroContainer {
@@ -611,5 +634,372 @@
   }
   .fichaTecnicaMagia {
     padding: 1rem;
+  }
+}
+
+.listaPacotes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.blocoSecaoTodos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.divisorSecao {
+  border: none;
+  border-top: 1px solid rgba(179, 146, 78, 0.25);
+  margin: 0.5rem 0;
+}
+
+/* Grade de cubos compactos (quando expandido, o item ocupa a linha inteira) */
+/* Permite que pacotes expandidos e cubos fiquem lado a lado quando houver largura */
+.gridCubos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.gridCubos > .cardLivro {
+  flex: 0 0 250px;
+  max-width: 100%;
+}
+
+.cuboPacote {
+  width: 245px;
+  min-width: 245px;
+  max-width: 245px;
+  flex: 0 0 265px;
+  background: #0b0910;
+  border: 1px solid rgba(179, 146, 78, 0.3);
+  border-radius: 10px;
+  padding: 1.15rem 1.15rem 1.55rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cuboPacote:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.pacoteRetanguloExpandido {
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(15, 11, 20, 0.85);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.topoCubo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contadorPasta {
+  font-size: 0.72rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.25);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Leque centralizado dentro do cubo */
+.lequeVisual {
+  position: relative;
+  width: 100%;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.25rem 0;
+}
+
+.cartaLeque {
+  position: absolute;
+  width: 96px;
+  height: 132px;
+  background: #120f18;
+  border: 1.5px solid var(--dourado);
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartaEsquerda {
+  transform: translateX(-44px) translateY(5px) rotate(-15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaDireita {
+  transform: translateX(44px) translateY(5px) rotate(15deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.cartaCentro {
+  transform: translateY(0) rotate(0deg);
+  z-index: 2;
+  background: linear-gradient(165deg, #1b1624 0%, #0d0b12 100%);
+}
+
+.cuboPacote:hover .cartaEsquerda {
+  transform: translateX(-54px) translateY(4px) rotate(-20deg);
+}
+
+.cuboPacote:hover .cartaDireita {
+  transform: translateX(54px) translateY(4px) rotate(20deg);
+}
+
+.cuboPacote:hover .cartaCentro {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.iconeCartaLeque {
+  color: var(--dourado);
+}
+
+.tituloCartaLeque {
+  font-family: "Cinzel", serif;
+  font-size: 0.6rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  max-height: 2.4em;
+  overflow: hidden;
+}
+
+.seloQtdCartas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.62rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.14);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeCubo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rodapeCubo h4 {
+  font-family: "Cinzel", serif;
+  font-size: 0.98rem;
+  color: #fff;
+  margin: 0;
+}
+
+.btnBaixarPacoteCubo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: rgba(179, 146, 78, 0.15);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.48rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacoteCubo:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+/* Quando expandido: ocupa toda a largura em formato de retângulo */
+.pacoteRetanguloExpandido {
+  grid-column: 1 / -1;
+  background: rgba(15, 11, 20, 0.85);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.cabecalhoRetangulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cabecalhoRetangulo p {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: #8c829c;
+}
+
+.pastaLinhaTopo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.pastaLinhaTopo h4 {
+  font-family: "Cinzel", serif;
+  font-size: 1.05rem;
+  color: #fff;
+  margin: 0;
+}
+
+.pastaAcoes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btnBaixarPacote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(179, 146, 78, 0.16);
+  border: 1px solid var(--dourado);
+  color: var(--dourado);
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnBaixarPacote:hover {
+  background: var(--dourado);
+  color: #000;
+}
+
+.btnRecolherCubo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #110e16;
+  border: 1px solid #292333;
+  color: #cbbce4;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.48rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnRecolherCubo:hover {
+  border-color: var(--dourado);
+  color: var(--dourado);
+}
+
+.tagPacoteCompleto {
+  font-size: 0.72rem;
+  color: #8ce99a;
+  background: rgba(40, 167, 69, 0.12);
+  border: 1px solid rgba(40, 167, 69, 0.4);
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.gridLivrosExpandido {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 8px 4px 10px;
+}
+
+.pacoteRetanguloExpandido {
+  grid-column: 1 / -1;
+  width: fit-content;
+  max-width: 100%;
+  background: rgba(15, 11, 20, 0.85);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   BADGES E INDICADORES DE MEMÓRIA (ABA DE MAGIAS ADICIONADAS)
+   ========================================================================== */
+.acoesExternos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badgeMemoriaTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.1);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.rodapeMemoria {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #cbbce4;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(179, 146, 78, 0.25);
+}
+
+@media (max-width: 768px) {
+  .acoesExternos {
+    width: 100%;
+    justify-content: space-between;
   }
 }

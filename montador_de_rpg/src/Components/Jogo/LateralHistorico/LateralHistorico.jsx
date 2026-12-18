@@ -9,14 +9,21 @@ export default function LateralHistorico({ roleAtiva }) {
    const [abaAtiva, setAbaAtiva] = useState("Chat");
    const [tituloAba, setTituloAba] = useState("Início da Sessão");
 
-   // 1. Puxar a função de avisar o contexto global
-   const { definirAbaAberta } = useContext(ContextoAbasPersonagem);
-   const anotacoesAberto = abaAtiva === "Anotacoes";
+   const contextoAbas = useContext(ContextoAbasPersonagem);
+   const definirAbaAberta = contextoAbas?.definirAbaAberta;
 
-   // 2. Efeito para sincronizar o estado da aba "Anotacoes" com o contexto global
+
+   const isMestre = roleAtiva === "mestre";
+   const abaTerceira = isMestre ? "Anotacoes" : "Diario";
+   const labelTerceira = isMestre ? "Anotações" : "Diário";
+   const painelExpandido = abaAtiva === "Anotacoes" || abaAtiva === "Diario";
+
    useEffect(() => {
-      definirAbaAberta("Anotacoes", anotacoesAberto);
-   }, [anotacoesAberto, definirAbaAberta]);
+   if (!definirAbaAberta) return;
+   definirAbaAberta("Anotacoes", abaAtiva === "Anotacoes");
+   definirAbaAberta("Diario", abaAtiva === "Diario");
+   }, [abaAtiva, definirAbaAberta]);
+
 
    return (
       <>
@@ -24,40 +31,53 @@ export default function LateralHistorico({ roleAtiva }) {
       <div className={styles.lateralPlaceholder}></div>
 
       {/* Barra real: absoluta, sempre visível, expande para a esquerda por cima do mapa */}
-      <aside className={`${styles.lateralHistorico} ${anotacoesAberto ? styles.expandido : ""}`}>
+      <aside className={`${styles.lateralHistorico} ${painelExpandido ? styles.expandido : ""}`}>
          <div className={styles.historicoAbas}>
-            <button className={`${styles.historicoAba} ${(abaAtiva === "Chat") && styles.ativo}`} onClick={() => {
+            <button
+               type="button"
+               className={`${styles.historicoAba} ${abaAtiva === "Chat" ? styles.ativo : ""}`}
+               onClick={() => {
                setAbaAtiva("Chat");
                setTituloAba("Início da Sessão");
-            }}>Chat</button>
+               }}
+            >
+               Chat
+            </button>
 
-            <button className={`${styles.historicoAba} ${(abaAtiva === "Roll") && styles.ativo}`} onClick={() => {
+            <button
+               type="button"
+               className={`${styles.historicoAba} ${abaAtiva === "Roll" ? styles.ativo : ""}`}
+               onClick={() => {
                setAbaAtiva("Roll");
-               setTituloAba("Historico");
-            }}>Rolagens</button>
+               setTituloAba("Histórico");
+               }}
+            >
+               Rolagens
+            </button>
 
-            <button className={`${styles.historicoAba} ${(abaAtiva === "Diario") && styles.ativo}`} onClick={() => {
-               setAbaAtiva("Diario");
-               setTituloAba("Diario");
-            }}>Diário</button>
-
-            <button className={`${styles.historicoAba} ${(abaAtiva === "Anotacoes") && styles.ativo}`} onClick={() => {
-               setAbaAtiva("Anotacoes");
-               setTituloAba("Anotações");
-            }}>Anotações</button>
+            <button
+               type="button"
+               className={`${styles.historicoAba} ${abaAtiva === abaTerceira ? styles.ativo : ""}`}
+               onClick={() => {
+               setAbaAtiva(abaTerceira);
+               setTituloAba(labelTerceira);
+               }}
+            >
+               {labelTerceira}
+            </button>
          </div>
 
-         {anotacoesAberto ? (
+         {painelExpandido ? (
             <div className={`${styles.containerAnotacaoDinamica} modoJogoHistorico`}>
-               {roleAtiva === "mestre" ? (
-                  <Anotacao modoJogo={true}/>
+               {isMestre ? (
+               <Anotacao modoJogo={true} />
                ) : (
-                  <Diario modoJogo={true}/>
+               <Diario modoJogo={true} />
                )}
             </div>
          ) : (
             <div className={styles.historicoConteudo}>
-               <Historico aba={abaAtiva} titulo={tituloAba}/>
+               <Historico aba={abaAtiva} titulo={tituloAba} />
             </div>
          )}
       </aside>

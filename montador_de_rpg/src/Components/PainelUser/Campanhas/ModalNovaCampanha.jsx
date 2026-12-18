@@ -1,12 +1,11 @@
-// Components/PainelUser/Campanhas/ModalNovaCampanha.jsx
-import { useState, useEffect } from 'react';
-import { campanhaService } from '../../../services/campanhaService';
-import { sistemaService } from '../../../services/sistemaService';
-import styles from './ModalNovaCampanha.module.css';
+import { useState, useEffect } from "react";
+import { campanhaService } from "../../../services/campanhaService";
+import { sistemaService } from "../../../services/sistemaService";
+import styles from "./ModalNovaCampanha.module.css";
 
 export default function ModalNovaCampanha({ usuarioId, onClose, onCriada }) {
-  const [nome, setNome] = useState('');
-  const [descricao, setDescricao] = useState('');
+  const [nome, setNome] = useState("");
+  const [descricao, setDescricao] = useState("");
   const [sistemaId, setSistemaId] = useState(null);
   const [sistemas, setSistemas] = useState([]);
   const [carregandoSistemas, setCarregandoSistemas] = useState(true);
@@ -19,10 +18,9 @@ export default function ModalNovaCampanha({ usuarioId, onClose, onCriada }) {
       .then((res) => {
         const lista = res?.data || res || [];
         setSistemas(lista);
-        // pré-seleciona o primeiro da lista se houver
         if (lista.length > 0) setSistemaId(lista[0].id);
       })
-      .catch(() => setErro('Não foi possível carregar os sistemas.'))
+      .catch(() => setErro("Não foi possível carregar os sistemas."))
       .finally(() => setCarregandoSistemas(false));
   }, []);
 
@@ -31,16 +29,17 @@ export default function ModalNovaCampanha({ usuarioId, onClose, onCriada }) {
     setCarregando(true);
     setErro(null);
     try {
-      const resp = await campanhaService.criar({
+      const payload = {
         nome: nome.trim(),
         descricao,
         sistemaId,
-        criadorId: usuarioId,
-      });
-      onCriada?.(resp.data || resp);
+        ...(usuarioId ? { criadorId: usuarioId } : {}),
+      };
+      const resp = await campanhaService.criar(payload);
+      onCriada?.(resp?.data || resp);
       onClose();
     } catch {
-      setErro('Erro ao criar campanha. Tente novamente.');
+      setErro("Erro ao criar campanha. Tente novamente.");
     } finally {
       setCarregando(false);
     }
@@ -72,12 +71,13 @@ export default function ModalNovaCampanha({ usuarioId, onClose, onCriada }) {
           <p className={styles.vazio}>Nenhum sistema disponível.</p>
         ) : (
           <select
-            value={sistemaId ?? ''}
+            value={sistemaId ?? ""}
             onChange={(e) => setSistemaId(Number(e.target.value))}
           >
             {sistemas.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.nome}{s.eOficial ? ' ✦' : ''}
+                {s.nome}
+                {s.eOficial ? " ✦" : ""}
               </option>
             ))}
           </select>
@@ -93,7 +93,7 @@ export default function ModalNovaCampanha({ usuarioId, onClose, onCriada }) {
             onClick={handleCriar}
             disabled={!nome.trim() || !sistemaId || carregandoSistemas || carregando}
           >
-            {carregando ? 'Criando...' : 'Criar'}
+            {carregando ? "Criando..." : "Criar"}
           </button>
         </div>
       </div>

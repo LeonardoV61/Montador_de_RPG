@@ -1,7 +1,3 @@
-/* ==========================================================================
-   1. CORE / CANVAS E GRIDS
-   ========================================================================= */
-
 .canvasContainer {
   display: flex;
   position: relative;
@@ -25,12 +21,11 @@
   transform-origin: 0 0;
 }
 
-/* Variações do Grid Baseado em Pontos */
-
-
 .canvasDotGrid {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
   background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.2px, transparent 1.2px);
@@ -40,33 +35,53 @@
 .canvasGridSmall {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
-.canvasDotGrid, .canvasGridSmall {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0; 
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 11px 11px;
 }
 
-/* Cursores Dinâmicos */
 .cursorSelect { cursor: default; }
+.cursorConnector { cursor: crosshair; }
+.cursorAddPending { cursor: copy; }
 .cursorHand { cursor: grab; }
 .cursorPanning { cursor: grabbing; }
-.cursorEraser { cursor: cell; }
+.cursorEraserHidden { cursor: none; }
 .cursorPen { cursor: crosshair; }
 
+.eraserCursorRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 950;
+}
 
-/* ==========================================================================
-   2. TOOLBAR & SIDEBAR POPUPS
-   ========================================================================= */
+.eraserRange {
+  width: 100%;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
 
+.bannerPendente {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0b0f19;
+  border: 1px solid #3b82f6;
+  color: #e2e8f0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  z-index: 1000;
+}
+
+/* TOOLBAR LATERAL */
 .toolbarSidebar {
   position: absolute;
   left: 16px;
@@ -123,12 +138,12 @@
 
 .shapesPopover {
   position: absolute;
-  left: 56px;          /* Afasta o menu para o lado direito da sidebar */
-  bottom: -10px;       /* Alinha verticalmente com o botão da caneta */
-  width: 190px;
-  background-color: #0b0f19; /* Mesma cor do fundo do modal de exportação */
-  border: 1px solid #1e293b; /* Borda padrão do site */
-  border-radius: 12px;       /* Bordas arredondadas e suaves */
+  left: 56px;
+  bottom: 10px;
+  width: 196px;
+  background-color: #0b0f19;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
   padding: 12px;
   z-index: 100;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
@@ -137,17 +152,11 @@
 .menuSectionHeader {
   font-size: 10px;
   font-weight: 700;
-  color: #64748b;
-  letter-spacing: 0.08em;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 10px;
-  margin-top: 0;
+  margin: 0 0 8px 0;
 }
-
-
-/* ==========================================================================
-   3. DESIGN GRIDS (PALETAS E ELEMENTOS INTERNOS)
-   ========================================================================= */
 
 .gridPaleta {
   display: grid;
@@ -156,73 +165,125 @@
 }
 
 .colorCircleButton {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid #1e293b;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
   transition: transform 0.15s ease;
 }
 
-.colorCircleButton:hover {
-  transform: scale(1.1);
+.colorCircleButton:hover { transform: scale(1.08); }
+.swatchAtiva { box-shadow: 0 0 0 2px #3b82f6; }
+
+.customColorSwatch {
+  position: relative;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+}
+
+.hiddenColorInput {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
 }
 
 .shapeGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .shapeGridButton {
   background: #131a2c;
   border: 1px solid #1e293b;
   border-radius: 8px;
-  height: 40px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #e4e4e7;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .shapeGridButton:hover {
   background-color: #1e293b;
   border-color: #3b82f6;
-  color: #ffffff;
+}
+
+.connectorToggleBtn {
+  width: 100%;
+  background: #131a2c;
+  border: 1px solid #1e293b;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.connectorToggleActive {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.menuActionRow {
+  width: 100%;
+  background: #131a2c;
+  border: 1px solid #1e293b;
+  color: #e4e4e7;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subListCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.subListBtn {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
 }
 
 .menuShapeIcon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border: 1.5px solid #3b82f6;
   background: rgba(59, 130, 246, 0.2);
   border-radius: 3px;
-  box-sizing: border-box;
 }
-
-
-/* ==========================================================================
-   4. GEOMETRIAS CUSTOMIZADAS (CLIP-PATHS)
-   ========================================================================= */
 
 .shapeDiamond { transform: rotate(45deg); width: 12px; height: 12px; border-radius: 0; }
 .shapeTriangle { border: none !important; background: #3b82f6 !important; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
-.shapeHexagon { border: none !important; background: #3b82f6 !important; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
-.shapePentagon { border: none !important; background: #3b82f6 !important; clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); }
-.shapeStar { border: none !important; background: #3b82f6 !important; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
-
-/* ==========================================================================
-   5. COMPONENTES DO METAVERSO (POST-IT, TEXTO, EMBEDS)
-   ========================================================================= */
-
+/* ELEMENTOS E MARKDOWN */
 .canvasElement {
   position: absolute;
   box-sizing: border-box;
@@ -233,53 +294,236 @@
   border-radius: 4px;
 }
 
-/* Post-it */
+.ancoraPonto {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0b0f19;
+  border: 2px solid #f59e0b;
+  transform: translate(-50%, -50%);
+  z-index: 120;
+  cursor: crosshair;
+}
+
+.ancoraPonto:hover,
+.ancoraPontoAtiva {
+  background: #f59e0b;
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
 .postItCard {
   width: 100%;
   height: 100%;
   color: #18181b;
-  padding: 12px;
+  padding: 10px;
   border-radius: 8px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  display: flex;
-  box-sizing: border-box;
-}
-
-.postItTextarea {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  resize: none;
-  border: none;
-  outline: none;
-  color: #18181b;
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-/* Texto Livre */
-.textoContainer { width: 100%; height: 100%; padding: 4px; box-sizing: border-box; }
-.textoAreaInput { width: 100%; height: 100%; background: transparent; resize: none; border: none; outline: none; color: #e4e4e7; font-size: 14px; font-family: inherit; }
-
-/* Embed Cards */
-.embedCard {
-  width: 100%;
-  height: 100%;
-  background-color: #0b0f19;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
+  box-shadow: 0 10px 15px 3px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.textoContainer {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+.editorTextoMd,
+.editorPostItMd,
+.renderTextoMd,
+.renderPostItMd {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  outline: none;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.editorTextoMd,
+.renderTextoMd { color: #e4e4e7; }
+.editorPostItMd,
+.renderPostItMd { color: #18181b; }
+
+.renderTextoMd p,
+.renderPostItMd p,
+.editorTextoMd p,
+.editorPostItMd p {
+  margin: 0 0 4px 0;
+}
+
+.renderTextoMd blockquote,
+.renderPostItMd blockquote,
+.editorTextoMd blockquote,
+.editorPostItMd blockquote {
+  margin: 4px 0;
+  padding-left: 8px;
+  border-left: 2px solid currentColor;
+  opacity: 0.85;
+}
+
+.renderTextoMd ul,
+.renderPostItMd ul,
+.editorTextoMd ul,
+.editorPostItMd ul {
+  margin: 2px 0 6px 0;
+  padding-left: 16px;
+}
+
+.menuFlutuanteMd {
+  position: fixed;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  background: #0b0f19;
+  border: 1px solid #c9a227;
+  border-radius: 6px;
+  padding: 3px 6px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+
+.menuFlutuanteMd button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #f8fafc;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menuFlutuanteMd button:hover {
+  border-color: #c9a227;
+  color: #facc15;
+}
+
+.submenuMd {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  white-space: nowrap;
+  background: #0b0f19;
+  border: 1px solid #c9a227;
+  border-radius: 6px;
+  padding: 5px 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  z-index: 150;
+}
+
+.swatchMini {
+  width: 16px;
+  height: 16px;
+  border-radius: 50% !important;
+  min-width: 16px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.colorMiniInput {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* EMBED, BOOKMARK, LIVRO, QUADRO */
+.embedFrameCard,
+.bookmarkCard,
+.wikiCard {
+  width: 100%;
+  height: 100%;
+  background: #0b0f19;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
-/* ==========================================================================
-   6. ESTRUTURA QUADRO (ESTILO ABA ANEXADA - IGUAL À IMAGEM_78ADC0)
-   ========================================================================= */
+.embedHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+
+.embedUrlInput {
+  flex: 1;
+  min-width: 0;
+  background: #080c14;
+  border: 1px solid #1e293b;
+  border-radius: 5px;
+  color: #e2e8f0;
+  font-size: 11px;
+  padding: 3px 6px;
+  outline: none;
+}
+
+.embedExternalLink { color: #94a3b8; display: inline-flex; }
+.embedIframe { width: 100%; flex: 1; border: none; background: #05070d; }
+.embedPlaceholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.bookmarkCard { border-left: 3px solid #10b981; padding: 10px 12px; gap: 4px; }
+.wikiCard { border-left: 3px solid #f59e0b; padding: 10px 12px; gap: 4px; }
+
+.bookmarkHeader,
+.wikiCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bookmarkBadge {
+  font-size: 10px;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.wikiBadge {
+  font-size: 10px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.bookmarkTitle,
+.wikiCardTitle { font-size: 12.5px; color: #f8fafc; }
+.bookmarkFile { font-size: 10.5px; color: #64748b; }
+.wikiCardResumo { margin: 0; font-size: 11px; color: #94a3b8; }
 
 .quadroWrapper {
   display: flex;
@@ -291,29 +535,23 @@
 
 .quadroTitle {
   align-self: flex-start;
-  padding: 6px 16px;
+  padding: 5px 14px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #ffffff;
   border-top: 1.5px solid;
   border-left: 1.5px solid;
   border-right: 1.5px solid;
-  border-bottom: none;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  margin-bottom: -1.5px; 
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  margin-bottom: -1.5px;
   z-index: 2;
-  white-space: nowrap;
 }
 
 .quadroCard {
   flex: 1;
   border: 1.5px solid;
-  border-top-left-radius: 0px; 
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
-  border-bottom-left-radius: 8px;
-  background-color: rgba(13, 19, 33, 0.4);
+  border-radius: 0 8px 8px 8px;
   z-index: 1;
 }
 
@@ -322,21 +560,12 @@
   border: none;
   color: white;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12.5px;
   outline: none;
-  padding: 0;
-  width: auto;
-  min-width: 120px;
+  width: 120px;
 }
 
-/* No seletor dos seus cartões, post-its ou quadros, garanta que exista isso: */
-.elementoCard, .postit, .quadro {
-  box-sizing: border-box; /* Faz com que a borda fique para DENTRO dos 198px */
-}
-/* ==========================================================================
-   7. ALÇAS DE REDIMENSIONAMENTO & PROPRIEDADES FLUTUANTES
-   ========================================================================= */
-
+/* ALÇAS, TOOLBAR E MODAL */
 .handleDot {
   position: absolute;
   width: 8px;
@@ -344,24 +573,22 @@
   background-color: #ffffff;
   border: 2px solid #3b82f6;
   border-radius: 50%;
-  z-index: 100;
+  z-index: 105;
   transform: translate(-50%, -50%);
-  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.handleDot:hover { background-color: #3b82f6; transform: translate(-50%, -50%) scale(1.3); }
-.handleTL { top: 0;    left: 0;    cursor: nwse-resize; }
-.handleTC { top: 0;    left: 50%;  cursor: ns-resize;   }
-.handleTR { top: 0;    left: 100%; cursor: nesw-resize; }
-.handleMR { top: 50%;  left: 100%; cursor: ew-resize;   }
+.handleTL { top: 0; left: 0; cursor: nwse-resize; }
+.handleTC { top: 0; left: 50%; cursor: ns-resize; }
+.handleTR { top: 0; left: 100%; cursor: nesw-resize; }
+.handleMR { top: 50%; left: 100%; cursor: ew-resize; }
 .handleBR { top: 100%; left: 100%; cursor: nwse-resize; }
-.handleBC { top: 100%; left: 50%;  cursor: ns-resize;   }
-.handleBL { top: 100%; left: 0;    cursor: nesw-resize; }
-.handleML { top: 50%;  left: 0;    cursor: ew-resize;   }
+.handleBC { top: 100%; left: 50%; cursor: ns-resize; }
+.handleBL { top: 100%; left: 0; cursor: nesw-resize; }
+.handleML { top: 50%; left: 0; cursor: ew-resize; }
 
 .propertyToolbar {
   position: absolute;
-  bottom: -45px;
+  bottom: -42px;
   left: 50%;
   transform: translateX(-50%);
   background-color: #0b0f19;
@@ -374,121 +601,81 @@
   z-index: 95;
 }
 
-.propItem { font-size: 12px; cursor: pointer; color: #94a3b8; background: transparent; border: none; }
+.propItem {
+  font-size: 12px;
+  cursor: pointer;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+}
+
 .propItemActiveGreen { color: #10b981 !important; font-weight: bold; }
-
-
-/* ==========================================================================
-   8. COMPONENTES DE EXPORTAÇÃO COMPLETA
-   ========================================================================= */
 
 .modalExportar {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 320px;
+  width: 300px;
   background-color: #0b0f19;
   border: 1px solid #1e293b;
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px;
   z-index: 200;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-.modalHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.modalTitle { font-size: 13px; font-weight: 600; color: #ffffff; }
-.modalSection { margin-bottom: 18px; }
-.modalSectionTitle { font-size: 10px; font-weight: 700; color: #475569; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modalTitle { font-size: 13px; font-weight: 600; color: #ffffff; margin: 0; }
+.modalSection { margin-bottom: 14px; }
+.modalSectionTitle { font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; }
 .modalOptionGroup { display: flex; gap: 8px; }
 
 .modalOptionButton {
-  flex: 1; background: transparent; border: 1px solid #1e293b; border-radius: 8px;
-  padding: 8px 10px; color: #94a3b8; font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.15s ease; text-align: center;
+  flex: 1;
+  background: transparent;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+  cursor: pointer;
 }
-.modalOptionButton:hover { border-color: #3b82f6; color: #ffffff; }
-.modalOptionButtonActive { border-color: #10b981 !important; color: #10b981 !important; background-color: rgba(16, 185, 129, 0.04); }
+
+.modalOptionButtonActive {
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+}
 
 .btnPrimaryExport {
-  width: 100%; background-color: #10b981; color: #042f1a; border: none; border-radius: 8px;
-  padding: 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px;
+  width: 100%;
+  background-color: #10b981;
+  color: #042f1a;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.btnPrimaryExport:hover { background-color: #059669; }
 
-
-
-/* ==========================================================================
-   9. SIDEBAR EXTERNA REDESENHADA
-   ========================================================================= */
-
+/* SIDEBAR CAMPANHAS */
 .sidebar {
-  width: 240px;
-  min-width: 240px;
-  height: 100vh;
+  width: 230px;
+  min-width: 230px;
+  height: 100%;
   background: #080c14;
   border-right: 1px solid #0f1a2e;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: 'SF Pro Display', system-ui, sans-serif;
 }
 
-/* HEADER */
-.sidebarHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 16px 14px;
-  border-bottom: 1px solid #0f1a2e;
-}
-
-.sidebarLogo {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.sidebarLogoIcon {
-  width: 28px;
-  height: 28px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
-}
-
-.sidebarLogoText {
-  font-size: 14px;
-  font-weight: 700;
-  color: #f1f5f9;
-  letter-spacing: 0.03em;
-}
-
-.sidebarNewBtn {
-  width: 26px;
-  height: 26px;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  border-radius: 7px;
-  color: #60a5fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.sidebarNewBtn:hover {
-  background: rgba(59, 130, 246, 0.25);
-  border-color: rgba(59, 130, 246, 0.5);
-  color: #93c5fd;
-  transform: scale(1.08);
-}
-
-/* BARRA DE BUSCA */
 .sidebarSearchWrapper {
   position: relative;
   margin: 12px 12px 8px;
@@ -499,9 +686,8 @@
 .sidebarSearchIcon {
   position: absolute;
   left: 10px;
-  color: #334155;
+  color: #475569;
   pointer-events: none;
-  flex-shrink: 0;
 }
 
 .sidebarSearchInput {
@@ -510,23 +696,11 @@
   background: #0d1626;
   border: 1px solid #1a2744;
   border-radius: 9px;
-  padding: 0 30px 0 32px;
+  padding: 0 28px 0 30px;
   color: #cbd5e1;
   font-size: 12px;
   outline: none;
-  transition: all 0.2s ease;
   box-sizing: border-box;
-  font-family: inherit;
-}
-
-.sidebarSearchInput::placeholder {
-  color: #2d4060;
-}
-
-.sidebarSearchInput:focus {
-  border-color: #1e3a5f;
-  background: #0f1e33;
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
 }
 
 .sidebarSearchClear {
@@ -536,76 +710,9 @@
   border: none;
   color: #475569;
   cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
-  padding: 0 2px;
-  display: flex;
-  align-items: center;
-  transition: color 0.15s ease;
+  font-size: 15px;
 }
 
-.sidebarSearchClear:hover { color: #94a3b8; }
-
-/* CRIAR CAMPANHA */
-.sidebarNewCampanha {
-  margin: 6px 12px;
-  background: #0d1626;
-  border: 1px solid #1e3a5f;
-  border-radius: 10px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sidebarNewInput {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid #1e3a5f;
-  color: #e2e8f0;
-  font-size: 12px;
-  padding: 4px 0;
-  outline: none;
-  font-family: inherit;
-}
-
-.sidebarNewInput::placeholder { color: #2d4060; }
-
-.sidebarNewActions {
-  display: flex;
-  gap: 6px;
-}
-
-.sidebarNewConfirm {
-  flex: 1;
-  height: 26px;
-  background: linear-gradient(135deg, #1d4ed8, #7c3aed);
-  border: none;
-  border-radius: 6px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.sidebarNewConfirm:hover { opacity: 0.85; }
-
-.sidebarNewCancel {
-  height: 26px;
-  padding: 0 10px;
-  background: transparent;
-  border: 1px solid #1e293b;
-  border-radius: 6px;
-  color: #475569;
-  font-size: 11px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.sidebarNewCancel:hover { border-color: #334155; color: #94a3b8; }
-
-/* LISTA */
 .sidebarList {
   flex: 1;
   overflow-y: auto;
@@ -615,13 +722,7 @@
   gap: 2px;
 }
 
-.sidebarList::-webkit-scrollbar { width: 3px; }
-.sidebarList::-webkit-scrollbar-track { background: transparent; }
-.sidebarList::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
-
-.sidebarSection {
-  margin-bottom: 6px;
-}
+.sidebarSection { margin-bottom: 6px; }
 
 .sidebarSectionLabel {
   display: flex;
@@ -629,10 +730,9 @@
   gap: 5px;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #334155;
-  padding: 10px 8px 5px;
+  color: #475569;
+  padding: 8px 8px 4px;
 }
 
 .sidebarItem {
@@ -642,10 +742,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   cursor: pointer;
-  position: relative;
-  transition: background 0.15s ease;
   border: 1px solid transparent;
-  group: true;
 }
 
 .sidebarItem:hover {
@@ -653,17 +750,9 @@
   border-color: #1a2744;
 }
 
-.sidebarItem:hover .sidebarItemActions {
-  opacity: 1;
-}
-
 .sidebarItemActive {
   background: #0d1626 !important;
   border-color: #1e3a5f !important;
-}
-
-.sidebarItemActive .sidebarItemName {
-  color: #e2e8f0 !important;
 }
 
 .sidebarItemDot {
@@ -671,86 +760,63 @@
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 6px currentColor;
 }
 
 .sidebarItemName {
   flex: 1;
   font-size: 12.5px;
-  color: #64748b;
+  color: #94a3b8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.15s;
-  font-weight: 500;
-}
-
-.sidebarItem:hover .sidebarItemName {
-  color: #94a3b8;
-}
-
-.sidebarItemActions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  flex-shrink: 0;
 }
 
 .sidebarItemBtn {
-  width: 22px;
-  height: 22px;
   background: transparent;
   border: none;
-  border-radius: 5px;
-  color: #334155;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #64748b;
   cursor: pointer;
-  transition: all 0.15s ease;
+  display: inline-flex;
+  padding: 2px;
 }
 
-.sidebarItemBtn:hover {
-  background: rgba(255,255,255,0.05);
-  color: #94a3b8;
-}
-
-/* EMPTY STATE */
 .sidebarEmpty {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 32px 16px;
-  color: #1e293b;
+  padding: 28px 14px;
+  color: #475569;
   font-size: 11px;
-  text-align: center;
 }
 
-/* RODAPÉ */
-.sidebarFooter {
-  padding: 12px 16px;
-  border-top: 1px solid #0f1a2e;
-}
-
-.sidebarFooterInfo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sidebarFooterCount {
-  font-size: 11px;
-  color: #1e293b;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   CONFIGURAÇÃO DINÂMICA DE ALTURA PARA O MODO JOGO
-   ========================================================================= */
-
-.canvasContainer.canvasModoJogo{
+.canvasContainer.canvasModoJogo {
   min-height: 83vh !important;
+}
+
+/* TIPOGRAFIA ÚNICA: editor e leitura usam exatamente as mesmas regras,
+   assim a fonte não "troca" ao sair da edição. */
+.editorTextoMd, .editorPostItMd, .renderTextoMd, .renderPostItMd {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.editorTextoMd p, .editorPostItMd p, .renderTextoMd p, .renderPostItMd p {
+  font-size: 0.85rem; font-weight: 400; line-height: 1.4; margin: 0 0 4px 0;
+}
+.editorTextoMd h1, .editorPostItMd h1, .renderTextoMd h1, .renderPostItMd h1 { font-size: 1.65rem; font-weight: 700; }
+.editorTextoMd h2, .editorPostItMd h2, .renderTextoMd h2, .renderPostItMd h2 { font-size: 1.35rem; font-weight: 700; }
+.editorTextoMd h3, .editorPostItMd h3, .renderTextoMd h3, .renderPostItMd h3 { font-size: 1.15rem; font-weight: 600; }
+.editorTextoMd h4, .editorPostItMd h4, .renderTextoMd h4, .renderPostItMd h4 { font-size: 1rem; font-weight: 600; }
+.editorTextoMd h5, .editorPostItMd h5, .renderTextoMd h5, .renderPostItMd h5 { font-size: 0.9rem; font-weight: 600; }
+.editorTextoMd h1, .editorPostItMd h1, .renderTextoMd h1, .renderPostItMd h1,
+.editorTextoMd h2, .editorPostItMd h2, .renderTextoMd h2, .renderPostItMd h2,
+.editorTextoMd h3, .editorPostItMd h3, .renderTextoMd h3, .renderPostItMd h3,
+.editorTextoMd h4, .editorPostItMd h4, .renderTextoMd h4, .renderPostItMd h4,
+.editorTextoMd h5, .editorPostItMd h5, .renderTextoMd h5, .renderPostItMd h5 {
+  margin: 0.2rem 0; line-height: 1.25;
+}
+.editorTextoMd pre, .editorPostItMd pre, .renderTextoMd pre, .renderPostItMd pre {
+  margin: 4px 0; padding: 6px 8px; border-radius: 6px; white-space: pre-wrap;
+  font-family: ui-monospace, monospace; font-size: 0.8rem; background: rgba(0,0,0,0.25);
 }

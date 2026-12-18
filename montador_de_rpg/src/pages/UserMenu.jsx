@@ -10,7 +10,7 @@ import TarefaP from "../Components/PainelUser/Tarefas/TarefaP.jsx";
 import AtividadeP from "../Components/PainelUser/Atividade/AtividadeP.jsx";
 import BarraL from "../Components/PainelUser/BarraLateral/BarraL.jsx";
 import Wiki from "../Components/PainelUser/Wiki/Wiki.jsx";
-import GeradorMapa from "../Components/PainelUser/Mapas/GeradorMapa.jsx";
+import MapaCenas from "../Components/PainelUser/Mapas/MapaCenas.jsx";
 import Compendio from "../Components/PainelUser/Compendio/Compendio.jsx";
 import Personagens from "../Components/PainelUser/Personagens/Personagens.jsx";
 import Perfil from "../Components/PainelUser/Perfil/Perfil.jsx";
@@ -32,7 +32,6 @@ import api from "../utils/api.js";
 import CriacaoPersonagem from "../pages/Personagens/CriacaoPersonagem.jsx";
 import ModalNovaCampanha from "../Components/PainelUser/Campanhas/ModalNovaCampanha.jsx";
 import ModalNovaSessao from "../Components/PainelUser/Campanhas/ModalNovaSessao.jsx";
-import ModalNovaCena from "../Components/PainelUser/Campanhas/ModalNovaCena.jsx";
 
 import { campanhaService } from "../services/campanhaService.js";
 import { usuarioService } from "../services/usuarioService.js";
@@ -43,7 +42,6 @@ export default function UserMenu() {
   const [usuarioId, setUsuarioId] = useState(null);
   const [modalNovaCampanha, setModalNovaCampanha] = useState(false);
   const [modalNovaSessao, setModalNovaSessao] = useState(null);
-  const [modalNovaCena, setModalNovaCena] = useState(null);
   const [personagemSelecionadoId, setPersonagemSelecionadoId] = useState(null);
   const [campanhaAtiva, setCampanhaAtiva] = useState(null);
 
@@ -117,32 +115,68 @@ export default function UserMenu() {
     carregarIndicadores();
   }, []);
 
-  // Amigos
+  // Dentro do UserMenu.jsx (após carregar `amigos` com `online: false`)
   useEffect(() => {
     if (!usuarioId) return;
-    async function carregarAmigos() {
-      try {
-        const lista = await api.get("/api/amigos");
-        const formatados = lista
-          .map((a) => ({
-            id: a.remetenteId === usuarioId ? a.destinatarioId : a.remetenteId,
-            nome: a.remetenteId === usuarioId ? a.destinatarioApelido : a.remetenteApelido,
-            online: false,
-          }))
-          .sort((a, b) => a.nome.localeCompare(b.nome));
-        setAmigos(formatados);
-      } catch (err) {
-        console.error("Erro ao carregar amigos:", err);
-        setAmigos([
-          { id: 1, nome: "Erik Guilherme", online: true },
-          { id: 2, nome: "Leonardo ProPlayer", online: true },
-          { id: 3, nome: "Lucas Carril", online: false },
-          { id: 4, nome: "Oséias Augusto", online: false },
-          { id: 5, nome: "Vinícius Lemos", online: true },
-        ].sort((a, b) => a.nome.localeCompare(b.nome)));
-      }
-    }
-    carregarAmigos();
+
+    const token = localStorage.getItem("token");
+    const wsBase =
+      import.meta.env.VITE_WS_URL ||
+      "wss://montadorderpgbackend-production.up.railway.app/ws";
+
+    const client = new Client({
+      brokerURL: wsBase,
+      connectHeaders: token ? { Authorization: `Bearer ${token}` } : {},
+      reconnectDelay: 5000,
+    });
+
+    const aplicarPresenca = (payload) => {
+      setAmigos((prev) =>
+        prev.map((amigo) => {
+          if (Array.isArray(payload?.onlineIds)) {
+            return { ...amigo, online: payload.onlineIds.includes(amigo.id) };
+          }
+          if (Array.isArray(payload?.online)) {
+            const idsOuNomes = new Set(
+              payload.online.map((item) =>
+                typeof item === "object" ? item.id ?? item.usuarioId : item
+              )
+            );
+            return { ...amigo, online: idsOuNomes.has(amigo.id) };
+          }
+          if (payload?.usuarioId === amigo.id || payload?.id === amigo.id) {
+            if (payload.tipo === "OFFLINE" || payload.online === false) {
+              return { ...amigo, online: false };
+            }
+            if (payload.tipo === "ONLINE" || payload.online === true) {
+              return { ...amigo, online: true };
+            }
+          }
+          return amigo;
+        })
+      );
+    };
+
+    client.onConnect = () => {
+      client.subscribe("/topic/usuarios", (message) => {
+        try {
+          const dados = JSON.parse(message.body);
+          aplicarPresenca(dados);
+        } catch (err) {
+          console.error("Erro ao processar presença via WS:", err);
+        }
+      });
+    };
+
+    client.onWebSocketClose = () => {
+      setAmigos((prev) => prev.map((amigo) => ({ ...amigo, online: false })));
+    };
+
+    client.activate();
+
+    return () => {
+      client.deactivate();
+    };
   }, [usuarioId]);
 
   // Carregar Campanhas
@@ -161,6 +195,38 @@ export default function UserMenu() {
     }
     carregarCampanhas();
   }, []);
+
+  function criarEtapasPreparacaoSessao(campanha) {
+    const nomeCampanha = campanha?.nome || campanha?.titulo || "Nova Campanha";
+    const baseId = campanha?.id ?? Date.now();
+
+    return [
+      {
+        id: `${baseId}-definir-cenario`,
+        campanhaId: campanha?.id ?? null,
+        descricao: `[${nomeCampanha}] Definir premissas e ganchos da sessão`,
+        feito: false,
+      },
+      {
+        id: `${baseId}-preparar-mapa`,
+        campanhaId: campanha?.id ?? null,
+        descricao: `[${nomeCampanha}] Preparar mapa e cena inicial da sessão`,
+        feito: false,
+      },
+      {
+        id: `${baseId}-configurar-entidades`,
+        campanhaId: campanha?.id ?? null,
+        descricao: `[${nomeCampanha}] Organizar NPCs, ameaças e encontros`,
+        feito: false,
+      },
+      {
+        id: `${baseId}-convidar-jogadores`,
+        campanhaId: campanha?.id ?? null,
+        descricao: `[${nomeCampanha}] Confirmar jogadores e agendar a sessão`,
+        feito: false,
+      },
+    ];
+  }
 
   const handleDeletarCampanha = async (id) => {
     try {
@@ -192,29 +258,29 @@ export default function UserMenu() {
 
     if (roleAtiva === 'mestre') {
       switch (menuAtivo) {
-        case 'dashboard': return renderDashboard();
-        case 'wiki':      return <Wiki />;
-        case 'mapas':     return <GeradorMapa />;
-        case 'compendio': return <Compendio />;
+        case 'perfil':          return (
+          <Perfil
+            nome={nome} setNome={setNome}
+            imagem={imagem} setImagem={setImagem}
+            zoom={zoom} setZoom={setZoom}
+            posX={posX} setPosX={setPosX}
+            posY={posY} setPosY={setPosY}
+          />
+        );
+        case 'dashboard':   return renderDashboard();
+        case 'wiki':        return <Wiki />;
+        case 'mapas':       return <MapaCenas />;
+        case 'compendio':   return <Compendio />;
         case 'codexArcano': return <CodexArcano />;
-        case 'bestiario': return <Bestiario />;
-        case 'eventos':   return <GerenciadorNarrativo />;
-        case 'anotacoes': return <Anotacao />;
-        case 'itens':     return <Loots />;
-        default:          return null;
+        case 'bestiario':   return <Bestiario />;
+        case 'eventos':     return <GerenciadorNarrativo />;
+        case 'anotacoes':   return <Anotacao />;
+        case 'itens':       return <Loots />;
+        default:            return renderDashboard();
       }
     }
 
     switch (menuAtivo) {
-      case 'dashboard':       return renderDashboard();
-      case 'personagens':     return (
-        <Personagens 
-          menuAtivo={menuAtivo} 
-          setMenuAtivo={setMenuAtivo}
-          setPersonagemSelecionadoId={setPersonagemSelecionadoId}
-        />
-      );
-      case 'criarPersonagem': return <CriacaoPersonagem setMenuAtivo={setMenuAtivo}/>;
       case 'perfil':          return (
         <Perfil
           nome={nome} setNome={setNome}
@@ -224,6 +290,15 @@ export default function UserMenu() {
           posY={posY} setPosY={setPosY}
         />
       );
+      case 'dashboard':       return renderDashboard();
+      case 'personagens':     return (
+        <Personagens 
+          menuAtivo={menuAtivo} 
+          setMenuAtivo={setMenuAtivo}
+          setPersonagemSelecionadoId={setPersonagemSelecionadoId}
+        />
+      );
+      case 'criarPersonagem': return <CriacaoPersonagem setMenuAtivo={setMenuAtivo}/>;
       case 'verFicha':        
         return (
           <FichaPersonagem 
@@ -237,7 +312,7 @@ export default function UserMenu() {
       case 'diario':      return <Diario />;
       case 'eventos':     return <Eventos />;
       case 'inventario':  return <Inventario />;
-      default:            return null;
+      default:            return renderDashboard();
     }
   }
 
@@ -294,8 +369,7 @@ export default function UserMenu() {
         posX={posX}
         posY={posY}
         onNovaCampanha={() => setModalNovaCampanha(true)}
-        onNovaSessao={() => setModalNovaSessao(null)}
-        onNovaCena={() => setModalNovaCena(null)}
+        onNovaSessao={() => setModalNovaSessao(campanhaAtiva?.id ?? null)}
       />
       <main className={styles.main}>
         <NavBarU />
@@ -306,7 +380,10 @@ export default function UserMenu() {
         <ModalNovaCampanha
           usuarioId={usuarioId}
           onClose={() => setModalNovaCampanha(false)}
-          onCriada={(nova) => setCampanhas((prev) => [...prev, nova])}
+          onCriada={(nova) => {
+            setCampanhas((prev) => [...prev, nova]);
+            setTarefas((prev) => [...criarEtapasPreparacaoSessao(nova), ...prev]);
+          }}
         />
       )}
       {modalNovaSessao && (
@@ -314,13 +391,6 @@ export default function UserMenu() {
           campanhaId={modalNovaSessao}
           onClose={() => setModalNovaSessao(null)}
           onCriada={(sessao) => console.log('Sessão iniciada', sessao)}
-        />
-      )}
-      {modalNovaCena && (
-        <ModalNovaCena
-          sessaoId={modalNovaCena}
-          onClose={() => setModalNovaCena(null)}
-          onCriada={(cena) => console.log('Cena criada', cena)}
         />
       )}
     </div>

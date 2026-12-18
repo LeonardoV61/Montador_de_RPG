@@ -901,3 +901,157 @@
     gap: 1.5rem;
   }
 }
+
+.blocoSecaoTodos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.divisorSecao {
+  border: none;
+  border-top: 1px solid rgba(179, 146, 78, 0.25);
+  margin: 0.5rem 0;
+}
+
+.acoesExternos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badgeResumo,
+.badgeMemoriaTotal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.08);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.statusDisponivel {
+  font-size: 0.65rem;
+  color: var(--cinza);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.rodapeMemoria {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--dourado2);
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(179, 146, 78, 0.25);
+}
+
+.alertaVerificacaoOk,
+.alertaVerificacaoErro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.alertaVerificacaoOk {
+  background: rgba(40, 167, 69, 0.12);
+  border: 1px solid rgba(40, 167, 69, 0.5);
+  color: #8ce99a;
+}
+
+.alertaVerificacaoErro {
+  background: rgba(224, 49, 49, 0.12);
+  border: 1px solid rgba(224, 49, 49, 0.5);
+  color: #ffa8a8;
+}
+
+.estadoVazio {
+  border: 1px dashed rgba(179, 146, 78, 0.25);
+  border-radius: 6px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--cinza);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .acoesExternos {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.acoesDireitaHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.badgeCotaPerfil {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--dourado);
+  background: rgba(179, 146, 78, 0.08);
+  border: 1px solid rgba(179, 146, 78, 0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acoesCard {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.acoesCard .btnAbrirLivro {
+  flex: 1;
+  margin-top: 0;
+}
+
+.btnDesinstalarLivro {
+  background: transparent;
+  border: 1px solid rgba(224, 49, 49, 0.45);
+  color: #ffa8a8;
+  padding: 0.55rem 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btnDesinstalarLivro:hover:not(:disabled) {
+  background: rgba(224, 49, 49, 0.18);
+  border-color: #ff6b6b;
+}
+
+.viewerPdfFrame {
+  width: 100%;
+  height: 78vh;
+  border: none;
+  display: block;
+  background: #141414;
+}
+
+@media (max-width: 768px) {
+  .acoesDireitaHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

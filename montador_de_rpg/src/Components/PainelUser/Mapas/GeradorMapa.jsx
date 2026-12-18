@@ -7,7 +7,7 @@ const TERRENOS_INFO = {
   3: { nome: "Crag", svg: "crags.svg" },
   4: { nome: "Peaks", svg: "peaks.svg" },
   5: { nome: "Forest", svg: "forest.svg" },
-  6: { nome: "Valley", svg: "valleys/1-2.svg" }, 
+  6: { nome: "Valley", svg: "valleys/1-2.svg" },
   7: { nome: "Hills", svg: "hills.svg" },
   8: { nome: "Meadow", svg: "meadow.svg" },
   9: { nome: "Bog", svg: "bog.svg" },
@@ -34,7 +34,13 @@ const LANDMARKS_TYPES = [
   { nome: "Sanctum", svg: "sanctum.svg" }
 ];
 
-const CAMINHOS_RIOS_VALIDOS = ["1-2", "1-3", "1-4", "1-5", "1-6", "2-3", "2-4", "2-5", "2-6", "3-4", "3-5", "3-6", "4-5", "4-6", "5-6"];
+const CAMINHOS_RIOS_VALIDOS = [
+  "1-2", "1-3", "1-4", "1-5", "1-6",
+  "2-3", "2-4", "2-5", "2-6",
+  "3-4", "3-5", "3-6",
+  "4-5", "4-6",
+  "5-6"
+];
 
 function obterVizinhosHex(r, c, w, h) {
   const par = c % 2 === 0;
@@ -52,27 +58,104 @@ function obterVizinhosHex(r, c, w, h) {
     .filter(v => v.r >= 0 && v.r < h && v.c >= 0 && v.c < w);
 }
 
-export default function GeradorMapa() {
+export default function GeradorMapa({
+  modoCena = false,
+  modoSelecao = false,
+  gridHex: gridHexExterno = null,
+  setGridHex: setGridHexExterno = null,
+  onSelectHex = null,
+  onDoubleClickHex = null
+}) {
+  const ehModoCena = Boolean(modoCena || modoSelecao);
+
   const [widthInput, setWidthInput] = useState("12");
   const [heightInput, setHeightInput] = useState("12");
   const [holdingInput, setHoldingInput] = useState("8");
   const [mythsInput, setMythsInput] = useState("6");
 
-  const [gridHex, setGridHex] = useState([]);
+  const [gridHexInterno, setGridHexInterno] = useState([]);
+  const gridHex = Array.isArray(gridHexExterno) && gridHexExterno.length > 0
+    ? gridHexExterno
+    : gridHexInterno;
+
+  const atualizarGridHex = (valorOuUpdater) => {
+    setGridHexInterno(prev => {
+      const base = Array.isArray(gridHexExterno) && gridHexExterno.length > 0 ? gridHexExterno : prev;
+      const proximo = typeof valorOuUpdater === "function" ? valorOuUpdater(base) : valorOuUpdater;
+      if (typeof setGridHexExterno === "function") {
+        setGridHexExterno(proximo);
+      }
+      return proximo;
+    });
+  };
+
   const [listaMitos, setListaMitos] = useState([]);
   const [mitoSobFoco, setMitoSobFoco] = useState(null);
-  const [tileSendoEditado, setTileSendoEditado] = useState(null); // Guarda { r, c, dados }
+  const [tileSendoEditado, setTileSendoEditado] = useState(null);
 
-  const [zoom, setZoom] = useState(1);
-  const [posicao, setPosicao] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(ehModoCena ? 0.655 : 1);
+  const [posicao, setPosicao] = useState(ehModoCena ? { x: 0, y: 1 } : { x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [larguraContainerCena, setLarguraContainerCena] = useState(null);
+
   const dragStart = useRef({ x: 0, y: 0 });
   const areaMapaRef = useRef(null);
+  const wrapperCenaRef = useRef(null);
 
   const hexLargura = 100;
-  const hexAltura = 86.85;    // Aumentamos para 87px para dar uma margem de sangria vertical
-  const hEspaco = 75; 
+  const hexAltura = 86.85;
+  const hEspaco = 75;
   const vEspaco = 86.5;
+
+  useEffect(() => {
+    if (ehModoCena) {
+      setZoom(0.655);
+      setPosicao({ x: 0, y: 1 });
+    } else {
+      setZoom(1);
+      setPosicao({ x: 0, y: 0 });
+    }
+  }, [ehModoCena]);
+
+  useEffect(() => {
+    if (!ehModoCena || !wrapperCenaRef.current) return;
+
+    const atualizarLargura = () => {
+      if (wrapperCenaRef.current) {
+        setLarguraContainerCena(wrapperCenaRef.current.clientWidth);
+      }
+    };
+
+    atualizarLargura();
+    const observer = new ResizeObserver(atualizarLargura);
+    observer.observe(wrapperCenaRef.current);
+
+    return () => observer.disconnect();
+  }, [ehModoCena]);
+
+  useEffect(() => {
+    if (!Array.isArray(gridHex) || gridHex.length === 0) return;
+
+    const extraidos = [];
+    gridHex.forEach((linha, rIdx) => {
+      if (!Array.isArray(linha)) return;
+      linha.forEach((tile, cIdx) => {
+        if (tile?.mito?.id) {
+          extraidos.push({
+            id: tile.mito.id,
+            nome: tile.mito.nome || `Mythic Rumor ${tile.mito.id}`,
+            r: rIdx,
+            c: cIdx
+          });
+        }
+      });
+    });
+
+    extraidos.sort((a, b) => a.id - b.id);
+    if (extraidos.length > 0 && listaMitos.length === 0) {
+      setListaMitos(extraidos);
+    }
+  }, [gridHex, listaMitos.length]);
 
   const handleInputChange = (val, setFunc) => {
     const apenasNum = val.replace(/\D/g, "");
@@ -85,7 +168,7 @@ export default function GeradorMapa() {
     }
     const opcaoA = `${entrada}-${saida}`;
     const opcaoB = `${saida}-${entrada}`;
-    
+
     if (CAMINHOS_RIOS_VALIDOS.includes(opcaoA)) return opcaoA;
     if (CAMINHOS_RIOS_VALIDOS.includes(opcaoB)) return opcaoB;
     return null;
@@ -94,7 +177,7 @@ export default function GeradorMapa() {
   const escavarLeitoDoRio = (grid, w, h) => {
     const rStart = Math.floor(Math.random() * h);
     const startCell = { r: rStart, c: 0 };
-    
+
     const rEnd = Math.floor(Math.random() * h);
     const targetCell = { r: rEnd, c: w - 1 };
 
@@ -127,10 +210,10 @@ export default function GeradorMapa() {
       opcoesValidas.sort((a, b) => {
         const distA = obterDistanciaHex(a, targetCell);
         const distB = obterDistanciaHex(b, targetCell);
-        
+
         const pesoRandomA = distA + (Math.random() * 2 - 1);
         const pesoRandomB = distB + (Math.random() * 2 - 1);
-        
+
         return pesoRandomA - pesoRandomB;
       });
 
@@ -206,6 +289,7 @@ export default function GeradorMapa() {
           terreno: idSorteado,
           holding: null,
           landmark: null,
+          mito: null,
           isSeatOfPower: false,
           barriers: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
           valleys: null
@@ -226,7 +310,7 @@ export default function GeradorMapa() {
 
       if (tile.terreno !== 6 && !tile.holding) {
         tile.holding = { ...HOLDINGS_TYPES[Math.floor(Math.random() * HOLDINGS_TYPES.length)] };
-        tile.terreno = 12; 
+        tile.terreno = 12;
 
         if (holdingsColocadas === 0) {
           tile.isSeatOfPower = true;
@@ -238,7 +322,7 @@ export default function GeradorMapa() {
     for (let r = 0; r < h; r++) {
       for (let c = 0; c < w; c++) {
         const tile = novoGrid[r][c];
-        
+
         if (tile.terreno !== 6) {
           const vizinhos = obterVizinhosHex(r, c, w, h);
 
@@ -249,8 +333,6 @@ export default function GeradorMapa() {
               if (neighborTile && neighborTile.terreno !== 6) {
                 if (Math.random() < 0.08) {
                   tile.barriers[v.indoPara] = true;
-                  // Apenas o hexágono atual assume a responsabilidade de desenhar esta barreira
-                  // para evitar duplicação do mesmo segmento no hexágono vizinho.
                 }
               }
             }
@@ -264,26 +346,46 @@ export default function GeradorMapa() {
     }
 
     const mitos = [];
+    const posicoesUsadas = new Set();
     for (let i = 1; i <= qtdMitos; i++) {
+      let rMito = Math.floor(Math.random() * h);
+      let cMito = Math.floor(Math.random() * w);
+      let tentativasMito = 0;
+
+      while (posicoesUsadas.has(`${rMito},${cMito}`) && tentativasMito < 200) {
+        rMito = Math.floor(Math.random() * h);
+        cMito = Math.floor(Math.random() * w);
+        tentativasMito++;
+      }
+
+      posicoesUsadas.add(`${rMito},${cMito}`);
+      const nomeMito = `Mythic Rumor ${i}`;
+
+      if (novoGrid[rMito]?.[cMito]) {
+        novoGrid[rMito][cMito].mito = { id: i, nome: nomeMito };
+      }
+
       mitos.push({
         id: i,
-        nome: `Mythic Rumor ${i}`,
-        r: Math.floor(Math.random() * h),
-        c: Math.floor(Math.random() * w)
+        nome: nomeMito,
+        r: rMito,
+        c: cMito
       });
     }
 
-    setGridHex(novoGrid);
+    atualizarGridHex(novoGrid);
     setListaMitos(mitos);
   };
 
   useEffect(() => {
-    handleGerarNovoMapa();
+    if (!Array.isArray(gridHexExterno) || gridHexExterno.length === 0) {
+      handleGerarNovoMapa();
+    }
   }, []);
 
   useEffect(() => {
     const elementoMapa = areaMapaRef.current;
-    if (elementoMapa) {
+    if (elementoMapa && !ehModoCena) {
       elementoMapa.addEventListener("wheel", handleWheel, { passive: false });
     }
     return () => {
@@ -291,15 +393,16 @@ export default function GeradorMapa() {
         elementoMapa.removeEventListener("wheel", handleWheel);
       }
     };
-  }, [gridHex]);
+  }, [gridHex, ehModoCena]);
 
   const handleMouseDown = (e) => {
+    if (ehModoCena) return;
     setIsDragging(true);
     dragStart.current = { x: e.clientX - posicao.x, y: e.clientY - posicao.y };
   };
 
   const handleMouseMove = (e) => {
-    if (!isDragging) return;
+    if (ehModoCena || !isDragging) return;
     setPosicao({
       x: e.clientX - dragStart.current.x,
       y: e.clientY - dragStart.current.y
@@ -311,6 +414,7 @@ export default function GeradorMapa() {
   };
 
   const handleWheel = (e) => {
+    if (ehModoCena) return;
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.1 : -0.1;
     setZoom((prev) => Math.max(0.4, Math.min(2.5, prev + delta)));
@@ -320,12 +424,14 @@ export default function GeradorMapa() {
     if (e) e.preventDefault();
     if (!tileSendoEditado) return;
 
-    setGridHex(prevGrid => {
+    atualizarGridHex(prevGrid => {
       const novoGrid = [...prevGrid.map(linha => [...linha])];
       novoGrid[tileSendoEditado.r][tileSendoEditado.c] = {
+        ...novoGrid[tileSendoEditado.r][tileSendoEditado.c],
         terreno: tileSendoEditado.terreno,
         holding: tileSendoEditado.holding,
         landmark: tileSendoEditado.landmark,
+        mito: novoGrid[tileSendoEditado.r][tileSendoEditado.c]?.mito ?? null,
         isSeatOfPower: tileSendoEditado.isSeatOfPower,
         barriers: tileSendoEditado.barriers,
         valleys: tileSendoEditado.valleys
@@ -336,24 +442,56 @@ export default function GeradorMapa() {
     setTileSendoEditado(null);
   };
 
+  const hNum = Math.max(1, gridHex.length || parseInt(heightInput) || 12);
+  const wNum = Math.max(1, gridHex[0]?.length || parseInt(widthInput) || 12);
+
+  const larguraRealHex = (wNum - 1) * hEspaco + hexLargura;
+  const alturaRealHex = (hNum - 1) * vEspaco + hexAltura + (wNum > 1 ? vEspaco / 2 : 0);
+
+  const escalaCenaBase = 0.655;
+  const escalaCenaResponsiva =
+    ehModoCena && larguraContainerCena
+      ? Math.min(escalaCenaBase, Math.max(0.2, (larguraContainerCena - 16) / larguraRealHex))
+      : escalaCenaBase;
+
+  const larguraCaixaCena = Math.ceil(larguraRealHex * escalaCenaResponsiva);
+  const alturaCaixaCena = Math.ceil(alturaRealHex * escalaCenaResponsiva) + 2;
+
+  const transformGrid = ehModoCena
+    ? `translate(0px, 1px) scale(${escalaCenaResponsiva})`
+    : `translate(${posicao.x}px, ${posicao.y}px) scale(${zoom})`;
+
   return (
-    <div className={styles.containerPainel}>
-      <div 
+    <div
+      ref={wrapperCenaRef}
+      className={`${styles.containerPainel} ${ehModoCena ? styles.containerPainelCena : ""}`}
+    >
+      <div
         ref={areaMapaRef}
-        className={`${styles.areaMapa} ${isDragging ? styles.dragging : ""}`}
+        className={`${styles.areaMapa} ${ehModoCena ? styles.areaMapaCena : ""} ${isDragging ? styles.dragging : ""}`}
+        style={
+          ehModoCena
+            ? {
+                width: `${larguraCaixaCena}px`,
+                height: `${alturaCaixaCena}px`,
+                cursor: "default"
+              }
+            : undefined
+        }
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUpOrLeave}
         onMouseLeave={handleMouseUpOrLeave}
       >
-        <div 
+        <div
           className={styles.mapaGrid}
           style={{
-            transform: `translate(${posicao.x}px, ${posicao.y}px) scale(${zoom})`,
-            transformOrigin: "0 0"
+            padding: ehModoCena ? "0px" : "40px",
+            transform: transformGrid,
+            transformOrigin: "0px 0px"
           }}
         >
-          {gridHex.map((linha, rIndex) => 
+          {gridHex.map((linha, rIndex) =>
             linha.map((tile, cIndex) => {
               if (!tile || !tile.terreno) return null;
 
@@ -362,12 +500,17 @@ export default function GeradorMapa() {
               const posY = rIndex * vEspaco + deslocamentoTopo;
 
               const temMitoAqui = listaMitos.find(m => m.r === rIndex && m.c === cIndex);
+              const mitoDaCelula =
+                temMitoAqui ||
+                (tile.mito
+                  ? { id: tile.mito.id, nome: tile.mito.nome, r: rIndex, c: cIndex }
+                  : null);
               const temAlgumaBarreira = Object.values(tile.barriers || {}).some(Boolean);
-              
+
               let srcChaoBase = "";
               let srcHoldingStr = null;
               const ehRio = tile.terreno === 6;
-              
+
               if (ehRio) {
                 const conexaoValley = tile.valleys || "1-2";
                 srcChaoBase = `/svgMap/terrains/valleys/${conexaoValley}.svg`;
@@ -384,28 +527,49 @@ export default function GeradorMapa() {
 
               return (
                 <div
-                    key={`${rIndex}-${cIndex}`}
-                    className={`
-                      ${styles.hexagono} 
-                      ${temAlgumaBarreira ? styles.comBarreiras : ""}
-                      ${mitoSobFoco && mitoSobFoco.r === rIndex && mitoSobFoco.c === cIndex ? styles.focoExterno : ""}
-                    `}
-                    onDoubleClick={() => setTileSendoEditado({ r: rIndex, c: cIndex, ...tile })} // <--- ADICIONE ESTA LINHA
-                    style={{
-                      left: `${posX}px`,
-                      top: `${posY}px`,
-                      width: `${hexLargura}px`,
-                      height: `${hexAltura}px`,
-                      zIndex: mitoSobFoco && mitoSobFoco.r === rIndex && mitoSobFoco.c === cIndex ? 900 : (ehRio ? 10 : (tile.holding ? 5 : 1))
-                    }}
-                  >
-                  {/* Camada Visual do Terreno (Sob o efeito do clip-path do Hexágono) */}
+                  key={`${rIndex}-${cIndex}`}
+                  className={`
+                    ${styles.hexagono}
+                    ${temAlgumaBarreira ? styles.comBarreiras : ""}
+                    ${mitoSobFoco && mitoSobFoco.r === rIndex && mitoSobFoco.c === cIndex ? styles.focoExterno : ""}
+                  `}
+                  onClick={() => {
+                    if (typeof onSelectHex === "function") {
+                      onSelectHex(rIndex, cIndex, tile);
+                    }
+                  }}
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    if (typeof onDoubleClickHex === "function") {
+                      onDoubleClickHex(rIndex, cIndex, tile);
+                      return;
+                    }
+                    if (!ehModoCena) {
+                      setTileSendoEditado({ r: rIndex, c: cIndex, ...tile });
+                    }
+                  }}
+                  style={{
+                    left: `${posX}px`,
+                    top: `${posY}px`,
+                    width: `${hexLargura}px`,
+                    height: `${hexAltura}px`,
+                    cursor: ehModoCena ? "pointer" : undefined,
+                    zIndex:
+                      mitoSobFoco && mitoSobFoco.r === rIndex && mitoSobFoco.c === cIndex
+                        ? 900
+                        : ehRio
+                        ? 10
+                        : tile.holding
+                        ? 5
+                        : 1
+                  }}
+                >
                   <div className={styles.conteudoHex}>
                     {srcChaoBase && (
-                      <img 
-                        src={srcChaoBase} 
-                        className={`${styles.camadaBase} ${tile.isSeatOfPower ? styles.seatOfPower : ""}`} 
-                        alt="" 
+                      <img
+                        src={srcChaoBase}
+                        className={`${styles.camadaBase} ${tile.isSeatOfPower ? styles.seatOfPower : ""}`}
+                        alt=""
                       />
                     )}
 
@@ -421,31 +585,19 @@ export default function GeradorMapa() {
                       <img src={srcLandmark} className={styles.camadaLandmark} alt="" />
                     )}
 
-                    {temMitoAqui && (
+                    {mitoDaCelula && (
                       <div className={styles.bolhinhaMito}>
-                        {temMitoAqui.id}
+                        {mitoDaCelula.id}
                       </div>
                     )}
                   </div>
 
-                  {/* O SVG fica DENTRO do .hexagono para expandir junto no hover, mas ganha elevação via Z-index 3D do CSS */}
                   <svg viewBox="0 0 100 86.6" className={styles.camadaBarreira}>
-                    {/* Lado 1: Topo Superior */}
                     {tile.barriers[1] && (<polygon points="25,0 75,0 71.88,5.41 28.13,5.41" />)}
-                    
-                    {/* Lado 2: Nordeste (Superior Direito) */}
                     {tile.barriers[2] && (<polygon points="75,0 100,43.3 93.75,43.3 71.88,5.41" />)}
-                    
-                    {/* Lado 3: Sudeste (Inferior Direito) */}
                     {tile.barriers[3] && (<polygon points="100,43.3 75,86.6 71.88,81.19 93.75,43.3" />)}
-                    
-                    {/* Lado 4: Base Inferior */}
                     {tile.barriers[4] && (<polygon points="75,86.6 25,86.6 28.13,81.19 71.88,81.19" />)}
-                    
-                    {/* Lado 5: Sudoeste (Inferior Esquerdo) */}
                     {tile.barriers[5] && (<polygon points="25,86.6 0,43.3 6.25,43.3 28.13,81.19" />)}
-                    
-                    {/* Lado 6: Noroeste (Superior Esquerdo) */}
                     {tile.barriers[6] && (<polygon points="0,43.3 25,0 28.13,5.41 6.25,43.3" />)}
                   </svg>
                 </div>
@@ -455,24 +607,34 @@ export default function GeradorMapa() {
         </div>
       </div>
 
-      <div className={styles.painelConfig}>
-        <h2 className={styles.tituloSecao}>MITOS & RUMORES</h2>
+      {!ehModoCena && (
+        <div className={styles.painelConfig}>
+          <h2 className={styles.tituloSecao}>MITOS & RUMORES</h2>
           <div className={styles.containerListaMitos}>
             {listaMitos.map((mito) => (
-              <div 
-                key={mito.id} 
+              <div
+                key={mito.id}
                 className={styles.linhaMitoEditavel}
-                // ADICIONE ESTES DOIS EVENTOS ABAIXO:
                 onMouseEnter={() => setMitoSobFoco({ r: mito.r, c: mito.c })}
                 onMouseLeave={() => setMitoSobFoco(null)}
               >
                 <span className={styles.numeroMito}>#{mito.id}</span>
-                <input 
-                  type="text" 
-                  className={styles.inputNomeMito} 
+                <input
+                  type="text"
+                  className={styles.inputNomeMito}
                   value={mito.nome}
                   onChange={(e) => {
-                    setListaMitos(prev => prev.map(m => m.id === mito.id ? {...m, nome: e.target.value} : m));
+                    const novoNome = e.target.value;
+                    setListaMitos(prev => prev.map(m => m.id === mito.id ? { ...m, nome: novoNome } : m));
+                    atualizarGridHex(prevGrid => {
+                      if (!Array.isArray(prevGrid) || !prevGrid[mito.r]?.[mito.c]) return prevGrid;
+                      const novoGrid = prevGrid.map(linha => [...linha]);
+                      novoGrid[mito.r][mito.c] = {
+                        ...novoGrid[mito.r][mito.c],
+                        mito: { id: mito.id, nome: novoNome }
+                      };
+                      return novoGrid;
+                    });
                   }}
                 />
                 <span className={styles.coordenadaAlvo}>{mito.r + 1}, {mito.c + 1}</span>
@@ -480,40 +642,66 @@ export default function GeradorMapa() {
             ))}
           </div>
 
-        <div className={styles.headerConfig}>
-          <h3 className={styles.subTitulo}>CONFIGURAÇÃO</h3>
-          <button onClick={handleGerarNovoMapa} className={styles.linkRegerar}>
-            Regerar Mundo
-          </button>
-        </div>
-        
-        <form onSubmit={handleGerarNovoMapa} className={styles.formConfig}>
-          <table className={styles.tabelaConfig}>
-            <tbody>
-              <tr>
-                <td>Largura</td>
-                <td><input type="text" value={widthInput} maxLength={2} onChange={(e) => handleInputChange(e.target.value, setWidthInput)} /></td>
-              </tr>
-              <tr>
-                <td>Altura</td>
-                <td><input type="text" value={heightInput} maxLength={2} onChange={(e) => handleInputChange(e.target.value, setHeightInput)} /></td>
-              </tr>
-              <tr>
-                <td>Territórios</td>
-                <td><input type="text" value={holdingInput} maxLength={2} onChange={(e) => handleInputChange(e.target.value, setHoldingInput)} /></td>
-              </tr>
-              <tr>
-                <td>Mitos</td>
-                <td><input type="text" value={mythsInput} maxLength={2} onChange={(e) => handleInputChange(e.target.value, setMythsInput)} /></td>
-              </tr>
-            </tbody>
-          </table>
-        </form>
-      </div>
+          <div className={styles.headerConfig}>
+            <h3 className={styles.subTitulo}>CONFIGURAÇÃO</h3>
+            <button onClick={handleGerarNovoMapa} className={styles.linkRegerar}>
+              Regerar Mundo
+            </button>
+          </div>
 
-      {/* ==========================================================================
-         MODAL DE EDIÇÃO DE TILE (ABRE NO CLIQUE DUPLO)
-         ========================================================================== */}
+          <form onSubmit={handleGerarNovoMapa} className={styles.formConfig}>
+            <table className={styles.tabelaConfig}>
+              <tbody>
+                <tr>
+                  <td>Largura</td>
+                  <td>
+                    <input
+                      type="text"
+                      value={widthInput}
+                      maxLength={2}
+                      onChange={(e) => handleInputChange(e.target.value, setWidthInput)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Altura</td>
+                  <td>
+                    <input
+                      type="text"
+                      value={heightInput}
+                      maxLength={2}
+                      onChange={(e) => handleInputChange(e.target.value, setHeightInput)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Territórios</td>
+                  <td>
+                    <input
+                      type="text"
+                      value={holdingInput}
+                      maxLength={2}
+                      onChange={(e) => handleInputChange(e.target.value, setHoldingInput)}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mitos</td>
+                  <td>
+                    <input
+                      type="text"
+                      value={mythsInput}
+                      maxLength={2}
+                      onChange={(e) => handleInputChange(e.target.value, setMythsInput)}
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+      )}
+
       {tileSendoEditado && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContainer}>
@@ -524,15 +712,13 @@ export default function GeradorMapa() {
 
             <form onSubmit={salvarEdicaoTile} className={styles.modalForm}>
               <div className={styles.modalGridOpcoes}>
-                
-                {/* COLUNA: LANDSCAPE */}
                 <div className={styles.modalColuna}>
                   <h3>Landscape</h3>
                   {Object.entries(TERRENOS_INFO).map(([id, info]) => (
                     <label key={id} className={styles.modalLabelRadio}>
-                      <input 
-                        type="radio" 
-                        name="terreno" 
+                      <input
+                        type="radio"
+                        name="terreno"
                         checked={Number(tileSendoEditado.terreno) === Number(id)}
                         onChange={() => setTileSendoEditado(prev => ({ ...prev, terreno: Number(id) }))}
                       />
@@ -541,13 +727,12 @@ export default function GeradorMapa() {
                   ))}
                 </div>
 
-                {/* COLUNA: LANDSCAPE (HOLDING) */}
                 <div className={styles.modalColuna}>
                   <h3>Landscape (Holding)</h3>
                   <label className={styles.modalLabelRadio}>
-                    <input 
-                      type="radio" 
-                      name="holding" 
+                    <input
+                      type="radio"
+                      name="holding"
                       checked={tileSendoEditado.holding === null}
                       onChange={() => setTileSendoEditado(prev => ({ ...prev, holding: null }))}
                     />
@@ -555,9 +740,9 @@ export default function GeradorMapa() {
                   </label>
                   {HOLDINGS_TYPES.map((h) => (
                     <label key={h.tipo} className={styles.modalLabelRadio}>
-                      <input 
-                        type="radio" 
-                        name="holding" 
+                      <input
+                        type="radio"
+                        name="holding"
                         checked={tileSendoEditado.holding?.tipo === h.tipo}
                         onChange={() => setTileSendoEditado(prev => ({ ...prev, holding: h }))}
                       />
@@ -566,24 +751,23 @@ export default function GeradorMapa() {
                   ))}
                 </div>
 
-               {/* COLUNA: MULTI-SELECT - BLOCKED (BARREIRAS) */}
                 <div className={styles.modalColuna}>
                   <h3>Blocked?</h3>
                   <label className={styles.modalLabelRadio}>
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       checked={!Object.values(tileSendoEditado.barriers).some(Boolean)}
-                      onChange={() => setTileSendoEditado(prev => ({ 
-                        ...prev, 
-                        barriers: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false } 
+                      onChange={() => setTileSendoEditado(prev => ({
+                        ...prev,
+                        barriers: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false }
                       }))}
                     />
                     none
                   </label>
                   {[1, 2, 3, 4, 5, 6].map((lado) => (
                     <label key={lado} className={styles.modalLabelRadio}>
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         checked={!!tileSendoEditado.barriers[lado]}
                         onChange={(e) => {
                           const valor = e.target.checked;
@@ -598,13 +782,12 @@ export default function GeradorMapa() {
                   ))}
                 </div>
 
-                {/* COLUNA: LANDMARK */}
                 <div className={styles.modalColuna}>
                   <h3>Landmark</h3>
                   <label className={styles.modalLabelRadio}>
-                    <input 
-                      type="radio" 
-                      name="landmark" 
+                    <input
+                      type="radio"
+                      name="landmark"
                       checked={tileSendoEditado.landmark === null}
                       onChange={() => setTileSendoEditado(prev => ({ ...prev, landmark: null }))}
                     />
@@ -612,9 +795,9 @@ export default function GeradorMapa() {
                   </label>
                   {LANDMARKS_TYPES.map((l) => (
                     <label key={l.nome} className={styles.modalLabelRadio}>
-                      <input 
-                        type="radio" 
-                        name="landmark" 
+                      <input
+                        type="radio"
+                        name="landmark"
                         checked={tileSendoEditado.landmark?.nome === l.nome}
                         onChange={() => setTileSendoEditado(prev => ({ ...prev, landmark: l }))}
                       />
@@ -622,8 +805,7 @@ export default function GeradorMapa() {
                     </label>
                   ))}
                 </div>
-                
-                {/* COLUNA: FROM (VALLEY ENTRADA) */}
+
                 <div className={styles.modalColuna}>
                   <h3>From</h3>
                   {[
@@ -633,10 +815,10 @@ export default function GeradorMapa() {
                     const deOndeVem = tileSendoEditado.valleys ? parseInt(tileSendoEditado.valleys.split("-")[0]) : 1;
                     return (
                       <label key={`from-${l}`} className={styles.modalLabelRadio}>
-                        <input 
-                          type="radio" 
+                        <input
+                          type="radio"
                           name="valleyFrom"
-                          disabled={tileSendoEditado.terreno !== 6} // Só ativa se for terreno do tipo rio/valley
+                          disabled={tileSendoEditado.terreno !== 6}
                           checked={tileSendoEditado.terreno === 6 && deOndeVem === l}
                           onChange={() => {
                             const paraOndeVai = tileSendoEditado.valleys ? parseInt(tileSendoEditado.valleys.split("-")[1]) : 4;
@@ -650,7 +832,6 @@ export default function GeradorMapa() {
                   })}
                 </div>
 
-                {/* COLUNA: TO (VALLEY SAÍDA) */}
                 <div className={styles.modalColuna}>
                   <h3>To</h3>
                   {[
@@ -660,10 +841,10 @@ export default function GeradorMapa() {
                     const paraOndeVai = tileSendoEditado.valleys ? parseInt(tileSendoEditado.valleys.split("-")[1]) : 4;
                     return (
                       <label key={`to-${l}`} className={styles.modalLabelRadio}>
-                        <input 
-                          type="radio" 
+                        <input
+                          type="radio"
                           name="valleyTo"
-                          disabled={tileSendoEditado.terreno !== 6} // Só ativa se for terreno do tipo rio/valley
+                          disabled={tileSendoEditado.terreno !== 6}
                           checked={tileSendoEditado.terreno === 6 && paraOndeVai === l}
                           onChange={() => {
                             const deOndeVem = tileSendoEditado.valleys ? parseInt(tileSendoEditado.valleys.split("-")[0]) : 1;
@@ -676,7 +857,6 @@ export default function GeradorMapa() {
                     );
                   })}
                 </div>
-
               </div>
 
               <div className={styles.modalAcoes}>

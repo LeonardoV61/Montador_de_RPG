@@ -1,0 +1,866 @@
+.containerGeral {
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: rgba(14, 10, 10, 0.85);
+  border: 1px solid rgba(179, 146, 78, 0.22);
+  border-radius: 8px;
+  color: #f3efe6;
+  font-family: "Crimson Pro", Georgia, serif;
+}
+
+.headerCena {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(179, 146, 78, 0.2);
+}
+
+.tituloCena {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 1.3rem;
+  color: var(--dourado, #d4af37);
+  letter-spacing: 0.6px;
+}
+
+.subtituloCena {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.88rem;
+  color: #9a8f7c;
+}
+
+.acoesHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.badgeHex {
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  color: var(--dourado, #d4af37);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.btnDourado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--dourado, #d4af37);
+  color: #090606;
+  border: 1px solid var(--dourado, #d4af37);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnDourado:hover {
+  filter: brightness(1.08);
+}
+
+.btnSecundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--dourado, #d4af37);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 4px;
+  padding: 0.5rem 0.9rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnSecundario:hover,
+.btnAtivo {
+  background: var(--dourado, #d4af37);
+  color: #090606;
+  border-color: var(--dourado, #d4af37);
+}
+
+.btnPerigo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(186, 26, 26, 0.16);
+  color: #ff8a8a;
+  border: 1px solid rgba(186, 26, 26, 0.45);
+  border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnPerigo:hover {
+  background: #ba1a1a;
+  color: #fff;
+}
+
+.layoutPrincipal {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.painelLateral,
+.painelEditor {
+  background: #0b0707;
+  border: 1px solid rgba(179, 146, 78, 0.18);
+  border-radius: 6px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+.tituloSecao {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 1rem;
+  color: var(--dourado, #d4af37);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(179, 146, 78, 0.16);
+}
+
+.listaCenas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.itemCena {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  background: #120c0c;
+  border: 1px solid #2a1d1d;
+  border-radius: 5px;
+  color: #e6dfd0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.itemCena:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.itemCenaAtiva {
+  border-color: var(--dourado, #d4af37);
+  background: rgba(212, 175, 55, 0.12);
+  color: #fff;
+}
+
+.formGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.labelCampo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #b5a68c;
+  font-weight: 700;
+}
+
+.inputCampo,
+.selectCampo,
+.textareaCampo {
+  width: 100%;
+  box-sizing: border-box;
+  background: #120c0c;
+  border: 1px solid #2e2020;
+  border-radius: 4px;
+  color: #f3efe6;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.textareaCampo {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.inputCampo:focus,
+.selectCampo:focus,
+.textareaCampo:focus {
+  outline: none;
+  border-color: var(--dourado, #d4af37);
+}
+
+.gridCampos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.cardElemento {
+  background: #0e0909;
+  border: 1px solid #261b1b;
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cardElemento h4 {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.98rem;
+  color: #fff;
+}
+
+.cardElemento p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #998e7c;
+  line-height: 1.45;
+}
+
+.estadoVazio {
+  padding: 1.5rem;
+  text-align: center;
+  color: #8c8272;
+  border: 1px dashed rgba(179, 146, 78, 0.25);
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .layoutPrincipal {
+    grid-template-columns: 1fr;
+  }
+
+  .gridCampos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.containerPainelCena {
+  padding: 0;
+  gap: 0;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.areaMapaCena {
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+.containerMicro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  color: #f3efe6;
+  font-family: "Crimson Pro", Georgia, serif;
+  box-sizing: border-box;
+}
+
+.topInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #0b0707;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 6px;
+}
+
+.btnVoltarInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--dourado, #d4af37);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: 4px;
+  padding: 0.45rem 0.85rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnVoltarInline:hover {
+  background: var(--dourado, #d4af37);
+  color: #090606;
+}
+
+.detalhesHex {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e6dfd0;
+  font-size: 0.92rem;
+}
+
+.pinIcon {
+  color: var(--dourado, #d4af37);
+}
+
+.tabsList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.subTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.75rem;
+  background: #140d0d;
+  border: 1px solid #2e2020;
+  border-radius: 4px;
+  color: #d6cebe;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.subTab:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.subTabAtiva {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--dourado, #d4af37);
+  color: var(--dourado, #d4af37);
+  font-weight: 700;
+}
+
+.btnTrash {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #9e8f7a;
+  padding: 2px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btnTrash:hover {
+  color: #ff6b6b;
+  background: rgba(186, 26, 26, 0.2);
+}
+
+.btnAddSlot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--dourado, #d4af37);
+  color: #090606;
+  border: 1px solid var(--dourado, #d4af37);
+  border-radius: 4px;
+  padding: 0.42rem 0.8rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnAddSlot:hover {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   SELEÇÃO DE HEXÁGONO
+   ========================================================================== */
+.containerSelecaoMapa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.headerSelecao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #0b0707;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 6px;
+}
+
+.tituloHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tituloHeader h3 {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.tituloHeader p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.85rem;
+  color: #9a8f7c;
+}
+
+.iconDourado {
+  color: var(--dourado, #d4af37);
+}
+
+.areaMapaOficial {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.narrativaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  background: #0b0707;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.narrativaBox h4 {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  color: var(--dourado, #d4af37);
+}
+
+.narrativaBox p {
+  margin: 0;
+  color: #9a8f7c;
+}
+
+.btnCriarPrimeiro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0.5rem;
+  background: var(--dourado, #d4af37);
+  color: #090606;
+  border: none;
+  border-radius: 4px;
+  padding: 0.55rem 1rem;
+  font-family: "Cinzel", serif, sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL DO EDITOR (SIDEBAR + GRID QUADRICULADO)
+   ========================================================================== */
+.editorMainLayout {
+  width: 100%;
+}
+
+.painelComSidebar {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  width: 100%;
+  min-height: 620px;
+}
+
+.sidebarEditor {
+  background: #0b0707;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+.secaoSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tituloSecao {
+  margin: 0;
+  font-family: "Cinzel", serif, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--dourado, #d4af37);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.submenuAreaRosa {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btnSubmenu {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0.45rem 0.6rem;
+  background: #140d0d;
+  border: 1px solid #2e2020;
+  border-radius: 4px;
+  color: #d6cebe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btnSubmenu:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.btnSubmenuAtivo {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: var(--dourado, #d4af37);
+  color: var(--dourado, #d4af37);
+}
+
+.grupoFerramentasVertical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.btnToolLateral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 0.48rem 0.75rem;
+  background: #140d0d;
+  border: 1px solid #2e2020;
+  border-radius: 4px;
+  color: #e6dfd0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-sizing: border-box;
+}
+
+.btnToolLateral:hover:not(:disabled) {
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.btnToolLateral:disabled {
+  cursor: not-allowed;
+}
+
+.toolAtiva {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--dourado, #d4af37);
+  color: var(--dourado, #d4af37);
+}
+
+.gridPredefinicoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.cardPredefinicao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #120c0c;
+  border: 1px solid #2a1d1d;
+  border-radius: 5px;
+  color: #e6dfd0;
+  font-size: 0.74rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cardPredefinicao:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.cardAtivo {
+  border-color: var(--dourado, #d4af37);
+  background: rgba(212, 175, 55, 0.14);
+  color: #fff;
+}
+
+.previewPiso {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid #444;
+}
+
+.previewImagemTile {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.headerSecaoUpload {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btnUploadInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--dourado, #d4af37);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.emptyUploadBox {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border: 1px dashed rgba(212, 175, 55, 0.3);
+  border-radius: 5px;
+  color: #9a8f7c;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.btnToggleGrid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.5rem 0.75rem;
+  background: #140d0d;
+  border: 1px solid #2e2020;
+  border-radius: 4px;
+  color: #e6dfd0;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.gridAtivo {
+  border-color: var(--dourado, #d4af37);
+  color: var(--dourado, #d4af37);
+}
+
+.subtextoInfo {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #9a8f7c;
+  line-height: 1.4;
+}
+
+.btnUploadGrande {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--dourado, #d4af37);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.btnUploadGrande:hover {
+  background: rgba(212, 175, 55, 0.22);
+}
+
+.previewBgBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.imgBgPreview {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #2e2020;
+}
+
+.btnRemoverBg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0.4rem 0.65rem;
+  background: rgba(186, 26, 26, 0.18);
+  color: #ff8a8a;
+  border: 1px solid rgba(186, 26, 26, 0.45);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   VIEWPORT DO MAPA QUADRICULADO (40x40)
+   ========================================================================== */
+.viewportGridTatico {
+  position: relative;
+  min-height: 620px;
+  background: #090606;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.fundoCenaCompleto {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.canvasContainerDungeon {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  aspect-ratio: 1 / 1;
+}
+
+.mapaSubterraneo .gridCanvas {
+  background-color: #161210;
+}
+
+.mapaSuperficie .gridCanvas {
+  background-color: rgba(25, 36, 22, 0.75);
+}
+
+.wrapperQuadrado {
+  width: 100%;
+  height: 100%;
+}
+
+.gridCanvas {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.modoEdicaoAtivo .gridCanvas {
+  cursor: crosshair;
+}
+
+.modoPreviewAtivo .gridCanvas {
+  cursor: default;
+}
+
+.celulaTatica {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.iconeConectorEdicao {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd15c;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .painelComSidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .viewportGridTatico {
+    min-height: 440px;
+  }
+}

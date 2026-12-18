@@ -5,7 +5,7 @@ import styles from './styles.Historico.module.css';
 import { ContextoRegistros } from '../../../pages/Jogo/Jogo.jsx';
 import HistoricoRegistro from '../HistoricoRegistro/HistoricoRegistro';
 import Rolamento from '../Rolamento/Rolamento';
-import Diario from '../Diario/Diario.jsx';
+import Diario from '../../PainelUser/Diário/Diario.jsx';
 
 export default function Historico(props) {
 
@@ -35,15 +35,27 @@ export default function Historico(props) {
          <div className={styles.historicoRegistros} ref={divRegistros}>
             <div className={styles.historicoTitulo}>{props.titulo}</div>
             {registros.map((registro) => {
-               if(registro.aba == "Chat" && props.aba == "Chat") {
-                  return <HistoricoRegistro key={registro.id} autor={registro.autor} horario={registro.horario}>{registro.texto}</HistoricoRegistro>;
+               if (registro.aba === "Chat" && props.aba === "Chat") {
+                  return (
+                     <HistoricoRegistro key={registro.id} autor={registro.autor} horario={registro.horario}>
+                        {registro.texto}
+                     </HistoricoRegistro>
+                  );
                }
-               else if(registro.aba == "Roll" && props.aba != "Diario") {
+               if (registro.aba === "Roll" && props.aba === "Roll") {
                   return <Rolamento key={registro.id} registro={registro} />;
                }
-               else if(registro.aba == "Diario" && props.aba == "Diario") {
-                  return <Diario key={registro.id} titulo={registro.titulo} texto={registro.texto} etiqueta={registro.etiqueta} />;
+               if (registro.aba === "Diario" && props.aba === "Diario") {
+                  return (
+                     <Diario
+                        key={registro.id}
+                        titulo={registro.titulo}
+                        texto={registro.texto}
+                        etiqueta={registro.etiqueta}
+                     />
+                  );
                }
+               return null;
             })}
          </div>
          {(props.aba == "Chat") && <div className={styles.chatForm}>

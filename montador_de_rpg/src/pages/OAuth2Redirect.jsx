@@ -1,28 +1,24 @@
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Routes/AuthContext";
 
 export default function OAuth2Redirect() {
-    const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
-    const { setAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const { handleOAuthRedirect } = useAuth();
 
-    useEffect(() => {
-        // Extrai o token vindo na URL do redirecionamento do backend (?token=...)
-        const token = searchParams.get("token");
+  useEffect(() => {
+    const token = handleOAuthRedirect();
 
-        if (token) {
-            localStorage.setItem("token", token);
-            setAuthenticated(true);
-            navigate("/menu");
-        } else {
-            navigate("/login?error=oauth2_failed");
-        }
-    }, [searchParams, navigate, setAuthenticated]);
+    if (token) {
+      navigate("/menu", { replace: true });
+    } else {
+      navigate("/login?error=oauth2_failed", { replace: true });
+    }
+  }, [navigate, handleOAuthRedirect]);
 
-    return (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-            <h2>Carregando sua sessão na mesa de RPG...</h2>
-        </div>
-    );
+  return (
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
+      <h2>Carregando sua sessão na mesa de RPG...</h2>
+    </div>
+  );
 }

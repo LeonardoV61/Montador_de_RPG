@@ -1,4 +1,31 @@
-.feito {
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.bolinha {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dourado);
+  background: transparent;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.bolinhaMarcada {
+  background: var(--dourado);
+  border-color: var(--dourado);
+}
+
+.texto {
+  flex: 1;
+}
+
+.feito .texto {
   text-decoration: line-through;
-  opacity: .5;
+  opacity: 0.5;
 }

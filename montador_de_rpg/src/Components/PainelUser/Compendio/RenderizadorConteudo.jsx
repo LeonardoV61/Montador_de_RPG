@@ -1,28 +1,46 @@
-import ReactMarkdown from 'react-markdown';
-import remarkBreaks from 'remark-breaks'
-import styles from './styles.Compendio.module.css'; 
+import ReactMarkdown from "react-markdown";
+import remarkBreaks from "remark-breaks";
+import styles from "./styles.Compendio.module.css";
+
+const MAPA_ALINHAMENTO = {
+  esquerda: styles.alinhadoEsquerda,
+  left: styles.alinhadoEsquerda,
+  centro: styles.alinhadoCentro,
+  center: styles.alinhadoCentro,
+  direita: styles.alinhadoDireita,
+  right: styles.alinhadoDireita,
+  justificado: styles.alinhadoJustificado,
+  justify: styles.alinhadoJustificado,
+};
 
 export default function RenderizadorConteudo({ blocos }) {
   if (!blocos) return null;
 
   return blocos.map((bloco, i) => {
     switch (bloco.tipo) {
-      case 'texto':
+      case "texto": {
+        const chaveAlinhamento = String(bloco.alinhamento || "").toLowerCase();
+        const classeAlinhamento = MAPA_ALINHAMENTO[chaveAlinhamento] || "";
+
         return (
-          <div key={i} className={styles.blocoTexto}>
+          <div
+            key={i}
+            className={`${styles.blocoTexto} ${classeAlinhamento}`.trim()}
+          >
             <ReactMarkdown remarkPlugins={[remarkBreaks]}>{bloco.texto}</ReactMarkdown>
           </div>
         );
+      }
 
-      case 'imagem':
+      case "imagem":
         return (
           <div key={i} className={styles.blocoImagem}>
-            <img src={bloco.src} alt={bloco.legenda || ''} />
+            <img src={bloco.src} alt={bloco.legenda || ""} />
             {bloco.legenda && <p className={styles.legenda}>{bloco.legenda}</p>}
           </div>
         );
 
-      case 'tabela':
+      case "tabela":
         return (
           <div key={i} className={styles.blocoTabela}>
             {bloco.titulo && <h3>{bloco.titulo}</h3>}
@@ -49,11 +67,10 @@ export default function RenderizadorConteudo({ blocos }) {
           </div>
         );
 
-      case 'colunas':
+      case "colunas":
         return (
           <div key={i} className={styles.blocoColunas}>
             {bloco.colunas.map((col, j) => {
-              // Garante que "col" seja sempre um array
               const colArray = Array.isArray(col) ? col : [col];
               return (
                 <div key={j} className={styles.coluna}>
@@ -64,7 +81,7 @@ export default function RenderizadorConteudo({ blocos }) {
           </div>
         );
 
-      case 'citacao':
+      case "citacao":
         return (
           <blockquote key={i} className={styles.blocoCitacao}>
             <ReactMarkdown>{bloco.texto}</ReactMarkdown>
