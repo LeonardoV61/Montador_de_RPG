@@ -87,7 +87,13 @@ export default function Mapa({ roleAtiva = 'jogador', modoBatalha = false }) {
   const [estaColidindo, setEstaColidindo] = useState(false);
   const [tileHovered, setTileHovered] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
+  const POSICAO_SPAWN = [0, 3.5, 0];
+  const MARGEM_ESQ_PX = 48;    // aba do personagem retraída
+  const MARGEM_DIR_PX = 320; 
   const dragStart = useRef({ x: 0, y: 0 });
+  ////////
+  const [debugMesa, setDebugMesa] = useState(false);
+  
 
   const widthInput = 12;
   const heightInput = 12;
@@ -521,7 +527,7 @@ export default function Mapa({ roleAtiva = 'jogador', modoBatalha = false }) {
         })}
       </div>
 
-      {dadosAtivosNaMesa.length > 0 && (
+      {(dadosAtivosNaMesa.length > 0 || debugMesa) && (
         <div
           style={{
             position: 'absolute',
@@ -533,18 +539,18 @@ export default function Mapa({ roleAtiva = 'jogador', modoBatalha = false }) {
             pointerEvents: possuiDadosInterativos ? 'auto' : 'none'
           }}
         >
-          <Canvas camera={{ position: [0, 5.5, 5.5], fov: 40 }} shadows gl={{ alpha: true }}>
+          <Canvas camera={{ position: [0, 12, 0.01], fov: 35 }} shadows gl={{ alpha: true }}>
             <ambientLight intensity={0.6} />
             <pointLight position={[8, 12, 8]} castShadow intensity={1.5} />
             <directionalLight position={[-5, 8, -2]} intensity={0.4} />
             <Physics gravity={[0, -9.81, 0]} tolerance={0.002}>
-              <ChaoMesa />
-              <ParedesMesa />
+              <ChaoMesa debug={debugMesa} margemEsqPx={MARGEM_ESQ_PX} margemDirPx={MARGEM_DIR_PX}/>
+              <ParedesMesa debug={debugMesa} margemEsqPx={MARGEM_ESQ_PX} margemDirPx={MARGEM_DIR_PX}/>
               {dadosAtivosNaMesa.map((dado) => (
                 dado.lados === 2 ? (
-                  <MoedaFisica key={dado.id} id={dado.id} position={dado.posicao} onStopped={onDadoParou} />
+                  <MoedaFisica key={dado.id} id={dado.id} position={POSICAO_SPAWN} onStopped={onDadoParou} />
                 ) : (
-                  <DadoFisico key={dado.id} id={dado.id} lados={dado.lados} position={dado.posicao} onStopped={onDadoParou} />
+                  <DadoFisico key={dado.id} id={dado.id} lados={dado.lados} position={POSICAO_SPAWN} onStopped={onDadoParou} />
                 )
               ))}
             </Physics>
@@ -587,6 +593,7 @@ export default function Mapa({ roleAtiva = 'jogador', modoBatalha = false }) {
       </div>
 
       <div className={`${styles.mapaZoom} ${dadosAberta ? styles.mapaZoomDeslocado : ""}`}>
+        <button className={styles.zoomBotao} onClick={() => setDebugMesa(v => !v)}>▦</button>
         <button className={styles.zoomBotao} onClick={() => setZoom(p => Math.min(2.5, p + 0.2))}>+</button>
         <button className={styles.zoomBotao} onClick={() => setZoom(p => Math.max(0.4, p - 0.2))}>−</button>
         <button className={styles.zoomBotao} onClick={() => { setPosicao({ x: 0, y: 0 }); setZoom(1); }}>⌖</button>

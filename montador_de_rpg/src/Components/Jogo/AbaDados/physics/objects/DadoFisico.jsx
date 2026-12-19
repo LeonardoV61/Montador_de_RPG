@@ -7,14 +7,21 @@ import { usePolyhedronData } from '../collider/Polyhedron.jsx';
 import { determinarFaceSuperior } from '../orientation/GetTopFace.jsx';
 import { useDiceMaterials } from '../materials/DiceMaterials.jsx';
 import { useObjetoFisicoArrastavel } from '../shared/useObjetoFisicoArrastavel.js';
+import { useChacoalho } from '../shared/useChacoalho.js';
 
-function gerarImpulsoDado() {
-   // AJUSTE FINO: Dinamizado o eixo Y para evitar um padrão fixo de queda e aumentar a aleatoriedade real
-   return [Math.random() * 6 - 3, -(Math.random() * 4 + 3), Math.random() * 6 - 3];
+function gerarImpulsoDado(massa) {
+   const angulo = Math.random() * Math.PI * 2;
+   const velocidade = 9 + Math.random() * 7;          // velocidade horizontal desejada
+   return [
+      Math.cos(angulo) * velocidade * massa,
+      -(1 + Math.random() * 3) * massa,                // pouco para baixo
+      Math.sin(angulo) * velocidade * massa,
+   ];
 }
 
-function gerarTorqueDado() {
-   return [Math.random() * 24 - 12, Math.random() * 24 - 12, Math.random() * 24 - 12];
+function gerarTorqueDado(massa) {
+   const f = 18 * massa;
+   return [(Math.random() - 0.5) * f, (Math.random() - 0.5) * f, (Math.random() - 0.5) * f];
 }
 
 /**
@@ -34,8 +41,8 @@ export function DadoFisico({ id, lados = 6, position = [0, 3, 0], onStopped }) {
    // D10 (trapezoedro): damping suave, dorme rápido para evitar quiques nas arestas
    // D12 (dodecaedro): damping médio
    // Demais: padrão
-   const linearDamping   = lados === 10 ? 0.35 : lados === 12 ? 0.6  : 0.45;
-   const angularDamping  = lados === 10 ? 0.55 : lados === 12 ? 0.9  : 0.70;
+   const linearDamping  = lados === 10 ? 0.15 : lados === 12 ? 0.25 : 0.18;
+   const angularDamping = lados === 10 ? 0.30 : lados === 12 ? 0.45 : 0.35;
    const sleepSpeedLimit = lados === 10 ? 0.3  : 0.1;
    const massa           = lados === 10 ? 5.0  : lados === 6  ? 3.5  : 4.2;
 
@@ -55,11 +62,13 @@ export function DadoFisico({ id, lados = 6, position = [0, 3, 0], onStopped }) {
       meshRef,
       position,
       tempoEsperaMs: 1000,
-      gerarImpulso: gerarImpulsoDado,
-      gerarTorque: gerarTorqueDado,
+      gerarImpulso: () => gerarImpulsoDado(massa),
+      gerarTorque:  () => gerarTorqueDado(massa),
       calcularResultado: (mesh) => determinarFaceSuperior(meshRef.current, lados),
       onStopped: (resultado) => onStopped && onStopped(id, resultado, lados),
    });
+
+   useChacoalho(api, stateFlags);
 
    return (
       <mesh

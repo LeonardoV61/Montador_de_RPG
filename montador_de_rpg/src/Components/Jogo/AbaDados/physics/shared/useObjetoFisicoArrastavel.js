@@ -3,9 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 /**
- * Hook compartilhado que encapsula o padrão de segurar com o mouse,
- * calcular a energia do arrasto em tempo real, e injetar essa força 
- * ao soltar para criar um efeito de arremesso realista e dosado.
+ * Hook compartilhado: segura com o mouse, mede a velocidade do arrasto
+ * e a aplica ao soltar como VELOCIDADE (independe da massa do objeto).
  */
 export function useObjetoFisicoArrastavel({
    api,
@@ -16,18 +15,29 @@ export function useObjetoFisicoArrastavel({
    gerarTorque,
    calcularResultado,
    onStopped,
- }) {
+   fatorArremesso = 0.55,   // era 0.8
+   maxVelocidade = 10,      // era 16
+   fatorGiro = 1.8, 
+   giroBase = 0,           // giro extra independente da velocidade (rad/s)
+   saltoBase = 0,           // era 2.2
+   limiteArrasto = 1.5,  // abaixo disso conta como clique sem arremesso
+}) {
    const velocityRef = useRef([0, 0, 0]);
    const angularVelocityRef = useRef([0, 0, 0]);
    const stateFlags = useRef({ segurando: false, lancado: false, calculado: false, tempoLancamento: 0 });
    const { viewport } = useThree();
 
-   // Contador para garantir estabilização por múltiplos frames
    const framesParadoRef = useRef(0);
+   const jaSegurando = useRef(false);
 
-   // Guardam o histórico de posições do mouse no espaço 3D para calcular a velocidade do arremesso
    const posicaoAnteriorMouse = useRef(new THREE.Vector3());
    const velocidadeArrastoMouse = useRef(new THREE.Vector3());
+
+   // Refs para não recriar o listener a cada render
+   const gerarImpulsoRef = useRef(gerarImpulso);
+   const gerarTorqueRef = useRef(gerarTorque);
+   gerarImpulsoRef.current = gerarImpulso;
+   gerarTorqueRef.current = gerarTorque;
 
    useEffect(() => {
       const unsubV = api.velocity.subscribe(v => { velocityRef.current = v; });
@@ -41,67 +51,58 @@ export function useObjetoFisicoArrastavel({
          stateFlags.current.lancado = true;
          stateFlags.current.segurando = false;
          stateFlags.current.tempoLancamento = performance.now();
-         framesParadoRef.current = 0; // Reseta o contador ao lançar
+         framesParadoRef.current = 0;
 
-         // Determina se o usuário estava arrastando ativamente ou só clicou e soltou
-         const forcaArrasto = velocidadeArrastoMouse.current.length();
-         
-         let impulsoFinal = gerarImpulso();
-         let torqueFinal = gerarTorque();
+         const vx0 = velocidadeArrastoMouse.current.x * fatorArremesso;
+         const vz0 = velocidadeArrastoMouse.current.z * fatorArremesso;
+         const forca = Math.hypot(vx0, vz0);
 
-         if (forcaArrasto > 0.5) {
-            const MAX_VELOCIDADE_ARREMESSO = 12; // Trava de segurança para não quebrar a mesa física
-            const fatorEscala = 1.2;
+         if (forca > limiteArrasto) {
+            const escala = forca > maxVelocidade ? maxVelocidade / forca : 1;
+            const vx = vx0 * escala;
+            const vz = vz0 * escala;
+            const vel = Math.min(forca, maxVelocidade);
+            const vy = Math.min(1 + vel * 0.08, 3) + saltoBase;
 
-            let xImpulso = velocidadeArrastoMouse.current.x * fatorEscala;
-            let zImpulso = velocidadeArrastoMouse.current.z * fatorEscala;
-            
-            const magnitudeHorizontal = Math.sqrt(xImpulso ** 2 + zImpulso ** 2);
-            if (magnitudeHorizontal > MAX_VELOCIDADE_ARREMESSO) {
-               const proporcao = MAX_VELOCIDADE_ARREMESSO / magnitudeHorizontal;
-               xImpulso *= proporcao;
-               zImpulso *= proporcao;
-            }
+            // eixo de giro horizontal, perpendicular à direção do arremesso
+            const mag = Math.hypot(vx, vz) || 1;
+            const gx = vz / mag;
+            const gz = -vx / mag;
+            const giro = vel * fatorGiro + giroBase;
 
-            const yImpulso = Math.min(2 + (magnitudeHorizontal * 0.4), 6);
-            impulsoFinal = [xImpulso, yImpulso, zImpulso];
-
-            torqueFinal = [
-               zImpulso * 3 + (Math.random() * 10 - 5),
-               Math.random() * 20 - 10,
-               -xImpulso * 3 + (Math.random() * 10 - 5)
-            ];
+            api.velocity.set(vx, vy, vz);
+            api.angularVelocity.set(
+               gx * giro + (Math.random() - 0.5) * 8,
+               (Math.random() - 0.5) * 6,
+               gz * giro + (Math.random() - 0.5) * 8
+            );
+         } else {
+            // Clique sem arrasto: usa o lançamento aleatório do objeto
+            api.applyImpulse(gerarImpulsoRef.current(), [0, 0, 0]);
+            api.angularVelocity.set(...gerarTorqueRef.current());
          }
-
-         api.applyImpulse(impulsoFinal, [0, 0, 0]);
-         api.angularVelocity.set(...torqueFinal);
       };
       window.addEventListener('pointerup', soltar);
       return () => window.removeEventListener('pointerup', soltar);
-   }, [api, gerarImpulso, gerarTorque]);
+   }, [api, fatorArremesso, maxVelocidade, fatorGiro, limiteArrasto]);
 
-   useFrame((state) => {
+   useFrame((state, delta) => {
       const current = stateFlags.current;
+
       if (current.lancado) {
          const tempoDecorrido = performance.now() - current.tempoLancamento;
 
-         if (!current.calculado && (tempoDecorrido > tempoEsperaMs)) {
+         if (!current.calculado && tempoDecorrido > tempoEsperaMs) {
             const v = velocityRef.current;
             const av = angularVelocityRef.current;
             const speed = Math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2);
             const rotSpeed = Math.sqrt(av[0] ** 2 + av[1] ** 2 + av[2] ** 2);
 
-            // Ajustado limiar para 0.05 (absorve micro-movimentos do motor de física)
             const estaParado = speed < 0.05 && rotSpeed < 0.05;
-            
-            // TRAVA DE SEGURANÇA: Se passar de 4 segundos, força a parada de qualquer forma
             const estourouTempoMaximo = tempoDecorrido > 4000;
 
-            if (estaParado) {
-               framesParadoRef.current += 1;
-            } else {
-               framesParadoRef.current = 0;
-            }
+            if (estaParado) framesParadoRef.current += 1;
+            else framesParadoRef.current = 0;
 
             if (framesParadoRef.current >= 5 || estourouTempoMaximo) {
                current.calculado = true;
@@ -118,28 +119,36 @@ export function useObjetoFisicoArrastavel({
          const proximaX = (state.mouse.x * viewport.width) / 1.8;
          const proximaZ = -(state.mouse.y * viewport.height) / 1.8;
 
-         velocidadeArrastoMouse.current.set(
-            (proximaX - posicaoAnteriorMouse.current.x) * 60,
-            0,
-            (proximaZ - posicaoAnteriorMouse.current.z) * 60
-         );
+         if (!jaSegurando.current) {
+            // Primeiro frame: evita o pico de velocidade vindo da posição de spawn
+            jaSegurando.current = true;
+            posicaoAnteriorMouse.current.set(proximaX, 2.2, proximaZ);
+            velocidadeArrastoMouse.current.set(0, 0, 0);
+         } else {
+            const dt = Math.max(delta, 0.001);
+            const alfa = 1 - Math.exp(-dt / 0.06);   // média móvel de ~60 ms
+            const instX = (proximaX - posicaoAnteriorMouse.current.x) / dt;
+            const instZ = (proximaZ - posicaoAnteriorMouse.current.z) / dt;
+            velocidadeArrastoMouse.current.x += (instX - velocidadeArrastoMouse.current.x) * alfa;
+            velocidadeArrastoMouse.current.z += (instZ - velocidadeArrastoMouse.current.z) * alfa;
+            posicaoAnteriorMouse.current.set(proximaX, 2.2, proximaZ);
+         }
 
          api.position.set(proximaX, 2.2, proximaZ);
-         posicaoAnteriorMouse.current.set(proximaX, 2.2, proximaZ);
-
          api.velocity.set(0, 0, 0);
          api.angularVelocity.set(0, 0, 0);
       } else {
+         jaSegurando.current = false;
+
          const t = state.clock.getElapsedTime();
          const flutuarX = position[0];
          const flutuarY = position[1] + Math.cos(t * 1.5) * 0.05;
          const flutuarZ = position[2];
 
          api.position.set(flutuarX, flutuarY, flutuarZ);
-         
          posicaoAnteriorMouse.current.set(flutuarX, flutuarY, flutuarZ);
          velocidadeArrastoMouse.current.set(0, 0, 0);
-         
+
          api.velocity.set(0, 0, 0);
          api.angularVelocity.set(0, 0, 0);
       }

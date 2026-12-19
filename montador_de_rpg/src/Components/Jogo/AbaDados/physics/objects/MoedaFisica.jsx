@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { buildCoinGeometry } from '../geometry/CoinGeometry.jsx';
 import { useCoinMaterials } from '../materials/CoinMaterials.jsx';
 import { useObjetoFisicoArrastavel } from '../shared/useObjetoFisicoArrastavel.js';
+import { useChacoalhoMoeda } from '../shared/useChacoalho.js';
 
 function calcularResultadoMoeda(mesh) {
    mesh.updateMatrixWorld(true);
@@ -14,13 +15,19 @@ function calcularResultadoMoeda(mesh) {
    return localUp.y > 0 ? 'Cara' : 'Coroa';
 }
 
+
 function gerarImpulsoMoeda() {
-   // AJUSTE FINO: Introduzida uma sutil variação no eixo Y para enriquecer a imprevisibilidade física do giro
-   return [Math.random() * 4 - 2, -(Math.random() * 3 + 3.5), Math.random() * 4 - 2];
+   const angulo = Math.random() * Math.PI * 2;
+   const forca  = 5 + Math.random() * 7;
+   return [Math.cos(angulo) * forca, -(Math.random() * 3 + 1), Math.sin(angulo) * forca];
 }
 
 function gerarTorqueMoeda() {
-   return [Math.random() * 40 - 20, Math.random() * 2, Math.random() * 40 - 20];
+   return [
+      (Math.random() - 0.5) * 80,
+      (Math.random() - 0.5) * 4,
+      (Math.random() - 0.5) * 80,
+   ];
 }
 
 /**
@@ -41,12 +48,19 @@ export function MoedaFisica({ id, position = [0, 3, 0], onStopped }) {
       api,
       meshRef,
       position,
-      tempoEsperaMs: 900,
+      tempoEsperaMs: 1400,
       gerarImpulso: gerarImpulsoMoeda,
       gerarTorque: gerarTorqueMoeda,
       calcularResultado: calcularResultadoMoeda,
       onStopped: (resultado) => onStopped && onStopped(id, resultado, 2),
+      fatorArremesso: 0.35,   // menos velocidade horizontal
+      maxVelocidade: 6,
+      fatorGiro: 3,
+      giroBase: 28,           // giro alto mesmo num arrasto leve
+      saltoBase: 1.2,         // sobe um pouco, para girar no ar
    });
+
+   useChacoalhoMoeda(api, stateFlags);
 
    return (
       <mesh
