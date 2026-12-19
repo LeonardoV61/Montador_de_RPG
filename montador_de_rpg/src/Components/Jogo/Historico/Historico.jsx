@@ -8,8 +8,12 @@ import Rolamento from '../Rolamento/Rolamento';
 import Diario from '../../PainelUser/Diário/Diario.jsx';
 
 export default function Historico(props) {
+   const contextoRegistros = useContext(ContextoRegistros);
+   const registros = contextoRegistros?.registros ?? [];
+   const setRegistros = contextoRegistros?.setRegistros;
 
-   const { registros, setRegistros } = useContext(ContextoRegistros);
+
+
 
    const [msg, setMsg] = useState("");
    const divRegistros = useRef(null);

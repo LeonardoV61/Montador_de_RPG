@@ -17,7 +17,7 @@ export const ContextoParticipantes  = createContext(null);
 const AUTO_LIBERAR_LOOT_AO_MORRER = true;
 
 export default function Jogo() {
-  const roleNaSessao = localStorage.getItem('role_sessao_ativa') || 'mestre';
+  const roleNaSessao = localStorage.getItem('role_sessao_ativa') || 'jogador'; // se quiser testar a tela do mestre troque o a tag 'jogador' por 'mestre'
   const idSessao = localStorage.getItem('idSessaoAtiva');
   const [modoBatalha, setModoBatalha] = useState(false);
   const [statusSessao, setStatusSessao] = useState('ativa');

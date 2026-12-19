@@ -76,8 +76,6 @@ export default function AbaInventario({
 
   return (
     <div className={styles.containerAbasInterno}>
-      {titulo && <div className={styles.tituloInventario}>{titulo}</div>}
-
       <div className={styles.cabecalhoInventario}>
         <div className={styles.caixaPesquisaGeral}>
           <Search size={14} className={styles.iconeLupa} />
