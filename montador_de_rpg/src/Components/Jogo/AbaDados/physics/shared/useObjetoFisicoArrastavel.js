@@ -24,7 +24,10 @@ export function useObjetoFisicoArrastavel({
 }) {
    const velocityRef = useRef([0, 0, 0]);
    const angularVelocityRef = useRef([0, 0, 0]);
-   const stateFlags = useRef({ segurando: false, lancado: false, calculado: false, tempoLancamento: 0 });
+   const stateFlags = useRef({
+      segurando: false, lancado: false, calculado: false,
+      tempoLancamento: 0, tempoSim: 0,
+   });
    const { viewport } = useThree();
 
    const framesParadoRef = useRef(0);
@@ -49,6 +52,8 @@ export function useObjetoFisicoArrastavel({
       const soltar = () => {
          if (!stateFlags.current.segurando || stateFlags.current.lancado) return;
          stateFlags.current.lancado = true;
+         stateFlags.current.tempoSim = 0;
+         api.collisionFilterMask?.set(1);
          stateFlags.current.segurando = false;
          stateFlags.current.tempoLancamento = performance.now();
          framesParadoRef.current = 0;
@@ -90,8 +95,9 @@ export function useObjetoFisicoArrastavel({
       const current = stateFlags.current;
 
       if (current.lancado) {
-         const tempoDecorrido = performance.now() - current.tempoLancamento;
-
+         current.tempoSim += Math.min(delta, 0.05) * 1000;
+         const tempoDecorrido = current.tempoSim;
+      
          if (!current.calculado && tempoDecorrido > tempoEsperaMs) {
             const v = velocityRef.current;
             const av = angularVelocityRef.current;
@@ -99,7 +105,7 @@ export function useObjetoFisicoArrastavel({
             const rotSpeed = Math.sqrt(av[0] ** 2 + av[1] ** 2 + av[2] ** 2);
 
             const estaParado = speed < 0.05 && rotSpeed < 0.05;
-            const estourouTempoMaximo = tempoDecorrido > 4000;
+            const estourouTempoMaximo = tempoDecorrido > 6000;
 
             if (estaParado) framesParadoRef.current += 1;
             else framesParadoRef.current = 0;

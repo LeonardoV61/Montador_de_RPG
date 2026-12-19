@@ -49,12 +49,16 @@ export function DadoFisico({ id, lados = 6, position = [0, 3, 0], onStopped }) {
    const [ref, api] = lados === 6
       ? useBox(() => ({
             mass: massa, position, args: [0.75, 0.75, 0.75],
-            linearDamping, angularDamping, allowSleep: true, sleepSpeedLimit
+            linearDamping, angularDamping, allowSleep: true, sleepSpeedLimit,
+            collisionFilterGroup: 1,
+            collisionFilterMask: 0,   // não colide enquanto está sendo segurado/flutuando
          }), meshRef)
       : useConvexPolyhedron(() => ({
             mass: massa, position,
             args: [dadosCannon?.vertices || [], dadosCannon?.faces || []],
-            linearDamping, angularDamping, allowSleep: true, sleepSpeedLimit
+            linearDamping, angularDamping, allowSleep: true, sleepSpeedLimit,
+            collisionFilterGroup: 1,
+            collisionFilterMask: 0,   // não colide enquanto está sendo segurado/flutuando
          }), meshRef);
 
    const stateFlags = useObjetoFisicoArrastavel({
@@ -74,8 +78,9 @@ export function DadoFisico({ id, lados = 6, position = [0, 3, 0], onStopped }) {
       <mesh
          ref={ref}
          onPointerDown={(e) => {
+            if (stateFlags.current.lancado) return;   // deixa o clique passar
             e.stopPropagation();
-            if (!stateFlags.current.lancado) stateFlags.current.segurando = true;
+            stateFlags.current.segurando = true;
          }}
       >
          {/* O objeto visual isolado que herda as transformações físicas do Cannon */}

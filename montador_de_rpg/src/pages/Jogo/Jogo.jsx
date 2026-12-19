@@ -50,7 +50,13 @@ export default function Jogo() {
     [dadosAtivosNaMesa]
   );
 
+  const timersRef = useRef(new Map());
+  const processadosRef = useRef(new Set());
+
   const handleResultadoFisico = useCallback((id, valor, faces) => {
+    if (processadosRef.current.has(id)) return;   // ignora chamada duplicada
+    processadosRef.current.add(id);
+
     const label = faces === 2 ? 'Moeda' : `d${faces}`;
     setResultadosMesa((prev) => ({ ...prev, [id]: { valor, label } }));
     setDadosAtivosNaMesa((prev) => prev.map((d) => (d.id === id ? { ...d, lancado: true } : d)));
@@ -59,14 +65,25 @@ export default function Jogo() {
       icone: faces === 2 ? '🪙' : '🎲', autor: 'Você',
       tipo: 'Mesa Física', valor, dado: label, valorAtributo: false,
     }]);
-    setTimeout(() => setDadosAtivosNaMesa((prev) => prev.filter((d) => d.id !== id)), 5000);
+
+    const t = setTimeout(() => {
+      setDadosAtivosNaMesa((prev) => prev.filter((d) => d.id !== id));
+      timersRef.current.delete(id);
+      processadosRef.current.delete(id);
+    }, 5000);
+    timersRef.current.set(id, t);
   }, []);
 
   const limparMesa = useCallback(() => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current.clear();
+    processadosRef.current.clear();
     setDadosAtivosNaMesa([]);
     setResultadosMesa({});
     setTipoRolamento('Selecione seus dados');
   }, []);
+
+  useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
 
   const [participantes, setParticipantes] = useState([]);
 

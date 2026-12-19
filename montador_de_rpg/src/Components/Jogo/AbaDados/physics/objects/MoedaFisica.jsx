@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { useCylinder } from '@react-three/cannon';
 import * as THREE from 'three';
 
@@ -37,11 +37,14 @@ function gerarTorqueMoeda() {
 export function MoedaFisica({ id, position = [0, 3, 0], onStopped }) {
    const meshRef = useRef(null);
    const materiaisMoeda = useCoinMaterials();
-   const geometriaMoeda = buildCoinGeometry();
+   const geometriaMoeda = useMemo(() => buildCoinGeometry(), []);
+   useEffect(() => () => geometriaMoeda.dispose(), [geometriaMoeda]);
 
    const [ref, api] = useCylinder(() => ({
       mass: 2.8, position, args: [0.55, 0.55, 0.08, 32],
       linearDamping: 0.45, angularDamping: 0.45,
+      collisionFilterGroup: 1,
+      collisionFilterMask: 0,   // não colide enquanto está sendo segurado/flutuando
    }), meshRef);
 
    const stateFlags = useObjetoFisicoArrastavel({
@@ -66,8 +69,9 @@ export function MoedaFisica({ id, position = [0, 3, 0], onStopped }) {
       <mesh
          ref={ref}
          onPointerDown={(e) => {
+            if (stateFlags.current.lancado) return;   // deixa o clique passar
             e.stopPropagation();
-            if (!stateFlags.current.lancado) stateFlags.current.segurando = true;
+            stateFlags.current.segurando = true;
          }}
       >
          {/* FIX DE PERFORMANCE VIZUAL: Encapsulado o objeto visual interno para 
